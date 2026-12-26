@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Picker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="picker/data.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#141416;color:#ecebe7;font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:18px;padding:12px 22px;border-bottom:1px solid #26262a}
+.top h1{font-size:14px;margin:0;font-weight:650}
+.prog{flex:1;display:flex;align-items:center;gap:12px;color:#9b9a95;font-size:13px}
+.prog .track{flex:1;height:4px;background:#2a2a2e;border-radius:4px;overflow:hidden}
+.prog .fill{height:100%;background:#ecebe7;width:0;transition:width .3s}
+.tb{background:#222226;border:1px solid #303035;border-radius:7px;padding:5px 12px;font-size:13px}
+.tb:hover{border-color:#55555c}
+.tb.on{background:#ecebe7;color:#141416}
+
+.stage{flex:1;display:flex;flex-direction:column;padding:16px 22px 10px;min-height:0}
+.q{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.q h2{font-size:22px;margin:0;font-weight:650}
+.q span{color:#8c8b86}
+.q .kind{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3a3a40;border-radius:999px;padding:2px 9px;color:#aaa9a3}
+.pair{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0}
+.card{position:relative;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .18s,opacity .25s,box-shadow .18s;background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.card:hover{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.card.win{transform:scale(1.015);box-shadow:0 0 0 4px #ecebe7}
+.card.lose{opacity:.35}
+.card .key{position:absolute;top:12px;font:600 12px system-ui;opacity:.45;letter-spacing:.06em}
+.card .key.l{left:14px}.card .key.r{right:14px}
+.card .who{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font:600 13px system-ui;background:rgba(0,0,0,.55);color:#fff;transform:translateY(100%);transition:transform .2s}
+.card.reveal .who{transform:none}
+.card .who small{font-weight:400;opacity:.8;margin-left:6px}
+.spec{font-synthesis:none;white-space:nowrap}
+/* letter question */
+.L .giant{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;line-height:1.25}
+.L .word{text-align:center;padding:0 16px;line-height:1.25}
+.L .line{text-align:center;padding:12px 16px 26px;opacity:.85}
+/* voice question */
+.V{padding:34px 36px 30px;justify-content:space-between}
+.V .big{line-height:1.25}
+.V .lock{line-height:1.02}
+.V .para{white-space:normal;max-width:34em}
+.foot{display:flex;justify-content:center;gap:10px;padding:12px 0 4px}
+.foot .tb{padding:8px 16px}
+.foot kbd{font:11px ui-monospace,Menlo,monospace;opacity:.6;margin-left:6px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#ecebe7;color:#141416;border-radius:999px;padding:8px 16px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* results */
+.res{position:fixed;inset:0;background:#141416;overflow:auto;display:none;z-index:5}
+.res.on{display:block}
+.res .in{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.res h2{font-size:26px;margin:0 0 4px}
+.res .sub{color:#8c8b86;margin:0 0 24px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tally div{background:#1d1d20;border-radius:10px;padding:10px 14px;min-width:120px}
+.tally b{display:block;font-size:22px}
+.tally span{color:#8c8b86;font-size:12px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.qr{background:#1d1d20;border-radius:12px;padding:14px 16px}
+.qr h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between}
+.qr h3 span{color:#8c8b86;font-weight:400}
+.cr{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #29292d}
+.cr:first-of-type{border-top:0}
+.cr .sw{height:44px;border-radius:7px;background:#f4f0e6;color:#18181b;display:grid;place-items:center;font-size:30px;overflow:hidden}
+.cr .nm{font-size:13px}
+.cr .nm small{display:block;color:#8c8b86}
+.cr .bar{height:3px;background:#2e2e33;border-radius:3px;margin-top:4px;overflow:hidden}
+.cr .bar i{display:block;height:100%;background:#ecebe7}
+.cr .rec{color:#8c8b86;font:12px ui-monospace,Menlo,monospace;text-align:right}
+.cr.top .nm{font-weight:650}
+.cr.top .sw{box-shadow:0 0 0 2px #ecebe7}
+.export{background:#1d1d20;border-radius:12px;padding:18px;margin:28px 0}
+.export h3{margin:0 0 10px}
+.export input{background:#141416;border:1px solid #34343a;border-radius:7px;color:inherit;padding:7px 10px;font:inherit;width:220px}
+.export pre{background:#141416;border-radius:8px;padding:12px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace;color:#cfcec9;margin:12px 0 0}
+.export .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.preview{border-radius:12px;padding:26px 30px;margin-top:12px;background:#f4f0e6;color:#18181b}
+.preview .t{font-size:13px;color:#77746c;margin-bottom:8px;font-family:system-ui}
+</style>
+
+<div class="top">
+  <h1>Picker</h1>
+  <div class="prog"><span id="count">0 of 0</span><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button class="tb" id="names">Names hidden</button>
+  <button class="tb" id="undo">Undo <kbd>Z</kbd></button>
+  <button class="tb" id="showres">Results</button>
+</div>
+
+<div class="stage">
+  <div class="q"><span class="kind" id="kind"></span><h2 id="qt"></h2></div>
+  <div class="pair" id="pair"></div>
+  <div class="foot">
+    <button class="tb" data-r="a">This one<kbd>←</kbd></button>
+    <button class="tb" data-r="draw">Both good<kbd>↑</kbd></button>
+    <button class="tb" data-r="none">Neither<kbd>↓</kbd></button>
+    <button class="tb" data-r="skip">Skip<kbd>S</kbd></button>
+    <button class="tb" data-r="b">This one<kbd>→</kbd></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="res" id="res"><div class="in">
+  <div class="row" style="display:flex;justify-content:space-between;align-items:center">
+    <div><h2>Your picks</h2><p class="sub" id="ressub"></p></div>
+    <div class="row" style="display:flex;gap:8px"><button class="tb" id="more">Keep going</button><button class="tb" id="back">Back to picking</button></div>
+  </div>
+  <div class="tally" id="tally"></div>
+  <div class="qs" id="qs"></div>
+  <div class="export">
+    <h3>Build it</h3>
+    <div class="row"><label>Family name <input id="fam" value="Mine" spellcheck="false"></label>
+      <button class="tb" id="dl">Download picks.json</button><button class="tb" id="copy">Copy JSON</button>
+      <button class="tb" id="reset" style="margin-left:auto;color:#e8a0a0">Start over</button></div>
+    <pre id="cmd"></pre>
+    <pre id="json"></pre>
+  </div>
+</div></div>
+
+<script>
+const D = window.PICKER, Q = D.items;
+const COLORS = {"Berlin":"#d99a00","Tucson":"#c4572a","Los Angeles":"#d23c77","Portland":"#2f7d4f","Amsterdam":"#c8102e","Paris":"#1f4e9c","London":"#6b3fa0"};
+const SURF = [
+  ["#f4f0e6","#18181b"],["#17181c","#f1ede4"],["#f2c200","#141414"],["#22468c","#f5f1e6"],["#2e5e46","#efe7d2"],
+  ["#b4532a","#f7ead0"],["#ffffff","#151519"],["#b8202c","#f3ead2"],["#5b2d8e","#ffffff"],["#c3245d","#f3c533"]];
+const BIG = ["Hamburgefonstiv","Koffie verkeerd","Highbury Fields","Desierto Alto","Rain Check","Gleisdreieck","Silver Lake","Haarlemmerstraat","Threadneedle","Rue des Batignolles"];
+const LOCK = [["Lettering","of the City"],["Tacos","El Arroyo"],["Die Stadt","unter der Stadt"],["Rose City","Used Books"],["De Kleine","Zaal"],["Scène","ouverte"],["Fewer screens,","clearer choices"],["Pension","Gleisdreieck"]];
+const PARA = [
+  "Every family grows from the same skeleton. The pen, the ink and the spacing change, so one word can sound like seven cities. Quick brown foxes jump over 1,234 lazy dogs.",
+  "We cut the sign-up flow from nine steps to four. Completion rose by 18% and support tickets fell. The next review is on 12 March at 10:30.",
+  "Sphinx of black quartz, judge my vow. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump!",
+  "The street plates on Cheapside and Poultry were where this started. Read the city slowly and it reads back: Haarlemmerstraat, Duroc, Burnside, Highbury.",
+];
+const store = k => JSON.parse(localStorage.getItem("picker:" + k) || "null");
+// ?sim=40 fills in 40 random picks for a dry run, kept in memory only
+const SIM = +new URLSearchParams(location.search).get("sim") || 0;
+const save = (k, v) => { if (!SIM) localStorage.setItem("picker:" + k, JSON.stringify(v)); };
+let H = SIM ? [] : (store("history") || []);       // {q, a, b, r}
+let extra = store("extra") || 0;      // "keep going" rounds
+// picks remember their question and candidate fonts, so a rerun of
+// make_picker.py keeps every pick that still means the same thing
+H = H.map(h => {
+  if (h.qid) {
+    const qi = Q.findIndex(q => q.id === h.qid);
+    if (qi < 0) return null;
+    const a = Q[qi].cands.findIndex(c => c.font === h.fa), b = Q[qi].cands.findIndex(c => c.font === h.fb);
+    return a < 0 || b < 0 ? null : {...h, q: qi, a, b};
+  }
+  const q = Q[h.q];  // older picks, stored by position
+  return q && q.cands[h.a] && q.cands[h.b] ? {...h, qid: q.id, fa: q.cands[h.a].font, fb: q.cands[h.b].font} : null;
+}).filter(Boolean);
+save("history", H);
+let names = store("names") || false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* fonts load on demand */
+const loaded = {};
+function fam(file){ return "K" + file.replace(".ttf",""); }
+function loadFont(file){
+  if (!loaded[file]) { const f = new FontFace(fam(file), `url(picker/fonts/${file})`); document.fonts.add(f); loaded[file] = f.load(); }
+  return loaded[file];
+}
+
+/* ratings: replay the history */
+function ratings(){
+  const R = Q.map(q => q.cands.map(() => ({r:1500, w:0, l:0, d:0, n:0})));
+  const pairs = Q.map(() => ({}));
+  for (const h of H) {
+    const s = R[h.q], A = s[h.a], B = s[h.b], k = 40;
+    const key = Math.min(h.a,h.b) + "-" + Math.max(h.a,h.b);
+    pairs[h.q][key] = (pairs[h.q][key] || 0) + 1;
+    A.n++; B.n++;
+    if (h.r === "none") { A.r -= 8; B.r -= 8; A.l++; B.l++; continue; }
+    const sa = h.r === "a" ? 1 : h.r === "b" ? 0 : 0.5;
+    const ea = 1 / (1 + Math.pow(10, (B.r - A.r) / 400));
+    A.r += k * (sa - ea); B.r -= k * (sa - ea);
+    if (sa === 1) { A.w++; B.l++; } else if (sa === 0) { B.w++; A.l++; } else { A.d++; B.d++; }
+  }
+  return {R, pairs};
+}
+const target = q => (q.cands.length === 2 ? 3 : Math.ceil(1.7 * q.cands.length)) + extra;
+const done = qi => H.filter(h => h.q === qi).length;
+const total = () => Q.reduce((s, q) => s + target(q), 0);
+
+function nextPair(){
+  const {R, pairs} = ratings();
+  const last = H.length ? H[H.length-1].q : -1;
+  let best = null;
+  const only = new URLSearchParams(location.search).get("q");  // ?q=ink: one question, for checking
+  Q.forEach((q, qi) => {
+    const p = done(qi) / target(q);
+    if (p >= 1 || (only && q.id !== only)) return;
+    const score = p + (qi === last ? 0.25 : 0) + Math.random() * 0.08;
+    if (!best || score < best.score) best = {qi, score};
+  });
+  if (!best) return null;
+  const qi = best.qi, q = Q[qi], s = R[qi];
+  let pick = null;
+  for (let a = 0; a < q.cands.length; a++) for (let b = a + 1; b < q.cands.length; b++) {
+    const n = pairs[qi][a + "-" + b] || 0;
+    const sc = n * 1000 + Math.abs(s[a].r - s[b].r) + Math.random() * 60 - (s[a].r + s[b].r - 3000) * 0.15;
+    if (!pick || sc < pick.sc) pick = {a, b, sc};
+  }
+  return Math.random() < 0.5 ? {qi, a: pick.a, b: pick.b} : {qi, a: pick.b, b: pick.a};
+}
+
+/* cards */
+function cardHTML(q, c, n, side){
+  const [bg, fg] = SURF[(H.length * 3 + q.id.length) % SURF.length];
+  const f = fam(c.font), lang = q.lang || "en";
+  const who = `<div class="who">${esc(c.label)}<small>${esc(c.cities.join(", "))}</small></div>`;
+  const key = `<div class="key ${side}">${side === "l" ? "←" : "→"}</div>`;
+  if (q.zoom) {  // details that only show up close: ink, wobble, stroke ends
+    const w = BIG[n % BIG.length];
+    return `<div class="card L" style="--bg:${bg};--fg:${fg}" data-side="${side}">${key}
+      <div class="giant spec" style="font-family:${f};font-size:min(30vh,15vw)"><span class="fit">${esc(q.zoom)}</span></div>
+      <div class="word spec" style="font-family:${f};font-size:min(8.5vh,5.5vw)"><span class="fit">${esc(w)}</span></div>
+      <div class="line spec" style="font-family:${f};font-size:19px"><span class="fit">${esc(PARA[n % PARA.length].split(". ")[0])}.</span></div>${who}</div>`;
+  }
+  if (q.kind === "letter") {
+    const w = q.words[n % q.words.length];
+    return `<div class="card L" style="--bg:${bg};--fg:${fg}" data-side="${side}">${key}
+      <div class="giant spec" lang="${lang}" style="font-family:${f};font-size:min(34vh,22vw)"><span class="fit">${esc(q.glyph)}</span></div>
+      <div class="word spec" lang="${lang}" style="font-family:${f};font-size:min(8.5vh,5.5vw)"><span class="fit">${esc(w)}</span></div>
+      <div class="line spec" lang="${lang}" style="font-family:${f};font-size:19px"><span class="fit">${esc(q.words.join(" · "))}</span></div>${who}</div>`;
+  }
+  const big = BIG[n % BIG.length], lk = LOCK[n % LOCK.length], para = PARA[n % PARA.length];
+  return `<div class="card V" style="--bg:${bg};--fg:${fg}" data-side="${side}">${key}
+    <div class="big spec" style="font-family:${f};font-size:min(13vh,6.4vw)"><span class="fit">${esc(big)}</span></div>
+    <div class="lock spec" style="font-family:${f};font-size:min(8vh,4.4vw);font-weight:400"><span class="fit">${esc(lk[0])}<br>${esc(lk[1])}</span></div>
+    <div class="para spec" style="font-family:${f};font-size:19px;line-height:1.45">${esc(para)}</div>${who}</div>`;
+}
+
+/* shrink a sample until it fits its card. Both cards get the same size, so a
+   wider design still reads wider instead of being scaled to match. */
+function fit(){
+  for (const sel of [".giant", ".word", ".line", ".big", ".lock"]) {
+    const boxes = [...$("#pair").querySelectorAll(sel)];
+    if (!boxes.length) continue;
+    let k = 1;
+    for (const b of boxes) {
+      const cs = getComputedStyle(b), room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const w = b.querySelector(".fit").getBoundingClientRect().width;
+      if (w > room) k = Math.min(k, room / w);
+    }
+    if (k < 1) boxes.forEach(b => b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * k * 0.96) + "px");
+  }
+}
+
+let cur = null, busy = false;
+async function show(){
+  cur = nextPair();
+  progress();
+  if (!cur) { openResults(true); return; }
+  await draw();
+  // warm the next pair's fonts
+  const nx = nextPair(); if (nx) { loadFont(Q[nx.qi].cands[nx.a].font); loadFont(Q[nx.qi].cands[nx.b].font); }
+}
+async function draw(){
+  const q = Q[cur.qi], n = done(cur.qi);
+  await Promise.all([loadFont(q.cands[cur.a].font), loadFont(q.cands[cur.b].font)]);
+  $("#kind").textContent = q.kind === "letter" ? "Letter" : "Voice";
+  $("#qt").textContent = q.title;
+  $("#pair").innerHTML = cardHTML(q, q.cands[cur.a], n, "l") + cardHTML(q, q.cands[cur.b], n, "r");
+  await new Promise(requestAnimationFrame);
+  fit();
+  if (names) $("#pair").querySelectorAll(".card").forEach(c => c.classList.add("reveal"));
+  $("#pair").querySelectorAll(".card").forEach(c => c.onclick = () => choose(c.dataset.side === "l" ? "a" : "b"));
+  busy = false;
+}
+let rz;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (cur && !busy) draw(); }, 150); });
+
+function choose(r){
+  if (!cur || busy) return;
+  busy = true;
+  if (r !== "skip") {
+    const q = Q[cur.qi];
+    H.push({q: cur.qi, a: cur.a, b: cur.b, r, qid: q.id, fa: q.cands[cur.a].font, fb: q.cands[cur.b].font});
+    save("history", H);
+  }
+  const cards = $("#pair").querySelectorAll(".card");
+  if (r === "a" || r === "b") { cards[r === "a" ? 0 : 1].classList.add("win"); cards[r === "a" ? 1 : 0].classList.add("lose"); }
+  setTimeout(show, r === "skip" ? 60 : 280);
+}
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 850); }
+function progress(){
+  const T = total(), n = Math.min(H.length, T);
+  $("#count").textContent = `${n} of ${T}`;
+  $("#fill").style.width = (100 * n / T) + "%";
+}
+
+/* results */
+function winners(){
+  const {R} = ratings();
+  return Q.map((q, qi) => {
+    const order = q.cands.map((c, i) => i).sort((a, b) => (R[qi][b].r - R[qi][a].r) || (q.cands[b].cities.includes("Berlin") - q.cands[a].cities.includes("Berlin")));
+    return {order, s: R[qi]};
+  });
+}
+function picks(){
+  const W = winners(), params = {}, variants = {};
+  Q.forEach((q, qi) => {
+    const c = q.cands[W[qi].order[0]];
+    Object.assign(params, c.patch.params || {});
+    Object.assign(variants, c.patch.variants || {});
+  });
+  const w = params.W || D.base.W;
+  return {family: $("#fam").value.trim() || "Mine", params, variants, bold_W: Math.round(w * 1.38)};
+}
+function openResults(finished){
+  const W = winners(), {R} = ratings();
+  const tally = {};
+  for (const h of H) {
+    if (h.r !== "a" && h.r !== "b") continue;
+    const c = Q[h.q].cands[h.r === "a" ? h.a : h.b];
+    for (const city of c.cities) tally[city] = (tally[city] || 0) + 1 / c.cities.length;
+  }
+  $("#ressub").textContent = (finished ? "That’s every question. " : "") + `${H.length} picks so far. Ratings update with every pick, and the top of each list goes into the build.`;
+  $("#tally").innerHTML = Object.keys(COLORS).map(c => `<div style="border-left:4px solid ${COLORS[c]}"><b>${(tally[c] || 0).toFixed(1)}</b><span>${c} wins</span></div>`).join("");
+  $("#qs").innerHTML = Q.map((q, qi) => {
+    const s = W[qi].s, max = Math.max(...s.map(x => x.r)), min = Math.min(...s.map(x => x.r));
+    return `<div class="qr"><h3>${esc(q.title)}<span>${done(qi)} of ${target(q)}</span></h3>` + W[qi].order.map((i, rank) => {
+      const c = q.cands[i], x = s[i], pct = max === min ? 50 : 15 + 85 * (x.r - min) / (max - min);
+      const sw = q.kind === "letter" ? q.glyph : "Ag";
+      return `<div class="cr ${rank === 0 ? "top" : ""}"><div class="sw spec" lang="${q.lang || "en"}" style="font-family:${fam(c.font)}">${esc(sw)}</div>
+        <div class="nm">${esc(c.label)}<small>${esc(c.cities.join(", "))}</small><div class="bar"><i style="width:${pct}%"></i></div></div>
+        <div class="rec">${x.w}–${x.l}${x.d ? "–" + x.d : ""}</div></div>`;
+    }).join("") + "</div>";
+  }).join("");
+  Q.forEach(q => q.cands.forEach(c => loadFont(c.font)));
+  renderExport();
+  $("#res").classList.add("on");
+}
+function renderExport(){
+  const p = picks();
+  $("#json").textContent = JSON.stringify(p, null, 2);
+  $("#cmd").textContent = `# in the Untergrund folder, after downloading:\n.venv/bin/python build.py --picks ~/Downloads/picks.json\n.venv/bin/python build.py --picks ~/Downloads/picks.json --style Bold`;
+}
+$("#fam").oninput = renderExport;
+$("#dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(picks(), null, 2)], {type: "application/json"}));
+  a.download = "picks.json"; a.click();
+};
+$("#copy").onclick = () => navigator.clipboard.writeText(JSON.stringify(picks(), null, 2)).then(() => toast("Copied"));
+$("#reset").onclick = () => { if (confirm("Clear every pick and start over?")) { H = []; extra = 0; save("history", H); save("extra", 0); $("#res").classList.remove("on"); show(); } };
+$("#more").onclick = () => { extra += 2; save("extra", extra); $("#res").classList.remove("on"); show(); };
+$("#back").onclick = () => { $("#res").classList.remove("on"); if (!cur) show(); };
+$("#showres").onclick = () => openResults(false);
+$("#undo").onclick = undo;
+function undo(){ if (!H.length) return; H.pop(); save("history", H); show(); toast("Undone"); }
+function setNames(){ $("#names").textContent = names ? "Names shown" : "Names hidden"; $("#names").classList.toggle("on", names); }
+$("#names").onclick = () => { names = !names; save("names", names); setNames();
+  $("#pair").querySelectorAll(".card").forEach(c => c.classList.toggle("reveal", names)); };
+document.querySelectorAll(".foot [data-r]").forEach(b => b.onclick = () => choose(b.dataset.r));
+document.addEventListener("keydown", e => {
+  if ($("#res").classList.contains("on") || e.target.tagName === "INPUT") return;
+  const m = {ArrowLeft:"a", ArrowRight:"b", ArrowUp:"draw", ArrowDown:"none", s:"skip", S:"skip"}[e.key];
+  if (m) { e.preventDefault(); choose(m); }
+  if (e.key === "z" || e.key === "Z") undo();
+});
+/* swipe: drag toward the one you like */
+let sx = null;
+$("#pair").addEventListener("pointerdown", e => sx = e.clientX);
+$("#pair").addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 90) { e.stopPropagation(); choose(dx < 0 ? "a" : "b"); } });
+setNames();
+if (SIM) { for (let i = 0; i < SIM; i++) { const p = nextPair(); if (!p) break;
+  H.push({q: p.qi, a: p.a, b: p.b, r: ["a","b","a","b","draw"][Math.floor(Math.random() * 5)]}); } }
+if (new URLSearchParams(location.search).has("results")) openResults(false);
+show();
+</script>

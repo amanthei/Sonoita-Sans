@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Bûcherie specimen</title>
+<style>
+@font-face{font-family:BC;src:url(fonts/Bucherie-Regular.ttf)}
+@font-face{font-family:BCBold;src:url(fonts/Bucherie-Bold.ttf)}
+@font-face{font-family:MK;src:url(fonts/Mokum-Regular.ttf)}
+@font-face{font-family:BU;src:url(fonts/Burnside-Regular.ttf)}
+@font-face{font-family:AR;src:url(fonts/Arroyo-Regular.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+body{margin:0;background:#f4f1ea;color:#1f2430;font-family:BC}
+[contenteditable]{outline:none}
+.panel{margin:44px 48px;padding:56px 60px;border-radius:4px}
+.head{font-size:124px;line-height:1}
+.sub{font-size:40px;margin-top:18px}
+/* the street plaque: blue enamel, white letters, a green frame */
+.plaque-wrap{padding:70px 60px;background:#e9e4d8;display:flex;justify-content:center}
+.plaque{background:#22407a;color:#fff;text-align:center;padding:26px 70px 34px;border-radius:14px;
+  box-shadow:0 0 0 5px #fff inset,0 0 0 13px #2f6b4f inset,0 4px 14px rgba(0,0,0,.25)}
+.plaque .arr{font-size:40px;letter-spacing:.02em}
+.plaque .rue{font-family:BCBold;font-size:118px;line-height:1;margin-top:4px}
+/* a Metro station name: dark enamel on bevelled white tiles */
+.tiles{background-color:#f3f2ee;
+  background-image:linear-gradient(#d9d6cf 2px,transparent 2px),linear-gradient(90deg,#d9d6cf 2px,transparent 2px);
+  background-size:90px 46px;padding:80px 60px;display:flex;flex-direction:column;align-items:center}
+.station{background:#1b2c55;color:#fff;font-family:BCBold;font-size:150px;line-height:1;padding:22px 80px 30px;border-radius:6px;letter-spacing:.04em}
+.lignes{font-size:34px;margin-top:22px;color:#3a4257}
+/* the bookshop: soft paper, a line written for one person */
+.livre{background:#fbf8f0;color:#2a2620;box-shadow:inset 0 0 0 1px #e4ddcc}
+.livre .head{font-size:96px}
+.livre .note{font-size:52px;margin-top:30px;color:#7a3b2e}
+/* open mic: the stage is dark, the poem breathes */
+.scene{background:radial-gradient(ellipse at 30% 0%,#4b3550 0%,#241a2a 70%);color:#f4e9dc;padding:64px 60px 70px}
+.scene .label{font-size:30px;color:#cdb7a6;letter-spacing:.04em}
+.scene .poeme{font-size:64px;line-height:1.5;margin-top:26px}
+/* French typography, done for you */
+.typo{background:#fff;box-shadow:inset 0 0 0 1px #e1dccf}
+.typo .row{font-size:56px;line-height:1.35}
+.typo small{display:block;font:500 13px/1.5 system-ui;color:#7d7668;margin:2px 0 16px}
+section{margin:48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#22407a}
+.big{font-size:92px;line-height:1.14}.set{font-size:40px;line-height:1.45;max-width:28em}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.six div{font-size:50px;line-height:1.1}
+.six small{display:block;font:500 12px/1.4 system-ui;color:#7d7668;margin-top:8px}
+</style>
+<div class="plaque-wrap"><div class="plaque">
+<div class="arr" contenteditable>17e Arrondissement</div>
+<div class="rue" contenteditable>RUE DES BATIGNOLLES</div></div></div>
+<div class="tiles"><div class="station" contenteditable>DUROC</div>
+<div class="lignes" contenteditable>Ligne 10 · Ligne 13</div></div>
+<div class="panel livre"><div class="head" contenteditable>37, rue de la Bûcherie</div>
+<div class="note" contenteditable>« Un atelier d’écriture, une librairie, et puis toi. »</div></div>
+<div class="panel scene"><div class="label" contenteditable>Scène ouverte · Spoken Word Paris · Paris Lit Up</div>
+<div class="poeme" contenteditable>On monte, on respire,<br>le micro tremble un peu,<br>et toute la salle se tait<br>pour écouter un cœur.</div></div>
+<div class="panel typo">
+<div class="row" contenteditable>Bonjour! Ça va? «Oui, vraiment»</div><small>The thin space before ! ? : and inside « » is added for you</small>
+<div class="row" contenteditable>Le 17e, au 1er étage, le XIXe siècle, Mme et Mlle</div><small>Ordinals and titles rise on their own</small>
+<div class="row" contenteditable>cœur, œuvre, sœur · ÉCOLE, ÇA VA, À BIENTÔT</div><small>Real œ and æ, and capitals that keep their accents</small></div>
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 é è ê à ç œ æ î ô ù û ÿ<br>É È Ê À Ç Œ Æ Î Ô « » ‹ › …</div></section>
+<section><h2>Bold</h2><div class="big" style="font-family:BCBold" contenteditable>Paris, à pied, la nuit</div></section>
+<section><h2>Berlin, Tucson, Los Angeles, Portland, Amsterdam, Paris</h2>
+<div class="six">
+<div style="font-family:UG" contenteditable>Bahnhof<small>Untergrund. Upright pen, cut ends</small></div>
+<div style="font-family:PR" contenteditable>Barrio<small>Presidio. Tilted pen, brush flares</small></div>
+<div style="font-family:AR" contenteditable>Boulevard<small>Arroyo. Casual lean, round ends</small></div>
+<div style="font-family:BU" contenteditable>Bookshop<small>Burnside. Broad nib, set by hand</small></div>
+<div style="font-family:MK" contenteditable>Gezellig<small>Mokum. Book-type wedges, inked and set close</small></div>
+<div contenteditable>Bûcherie<small>Bûcherie. Street plaque letters, accents by hand</small></div>
+</div></section>
+<section><h2>Running text</h2><div class="set" contenteditable>Des Batignolles à Duroc, des carnets pleins de poèmes, des soirées à lire devant des inconnus qui devenaient des amis. Paris ne se visite pas, elle se raconte, à voix haute, une page après l’autre.</div></section>
+</html>

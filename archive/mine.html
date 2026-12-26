@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><title>Mine specimen</title>
+<style>
+@font-face{font-family:MI;src:url(fonts/Mine-Regular.ttf)}
+@font-face{font-family:MIBold;src:url(fonts/Mine-Bold.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:AR;src:url(fonts/Arroyo-Regular.ttf)}
+@font-face{font-family:BU;src:url(fonts/Burnside-Regular.ttf)}
+@font-face{font-family:MK;src:url(fonts/Mokum-Regular.ttf)}
+@font-face{font-family:BC;src:url(fonts/Bucherie-Regular.ttf)}
+@font-face{font-family:HB;src:url(fonts/Highbury-Regular.ttf)}
+body{margin:0;background:#eeebe4;color:#1a1c22;font-family:MI}
+[contenteditable]{outline:none}
+.panel{margin:44px 48px;padding:56px 60px;border-radius:4px}
+.head{font-size:124px;line-height:1}
+.sub{font-size:40px;margin-top:18px}
+/* the title page: cream stock, one deep blue run, seven little rules */
+.title{background:#f6f1e6;color:#14204e;text-align:center;padding:70px 60px 60px;box-shadow:inset 0 0 0 1px #e2dac8}
+.title .head{font-family:MIBold;font-size:260px;line-height:.95}
+.title .rules{display:flex;justify-content:center;gap:10px;margin:30px 0 24px}
+.title .rules i{display:block;width:54px;height:8px;background:#14204e}
+.title .rules i:nth-child(5){background:#c23b2a}
+.title .sub{font-size:46px;margin:0}
+.title .small{font-size:28px;margin-top:14px;color:#525a78}
+/* a cloth binding with a printed label */
+.cloth{background:#2e3d5c;color:#e9e3d2;display:flex;gap:56px;align-items:center}
+.cloth .label{background:#f3ecdb;color:#1f2230;padding:30px 42px;box-shadow:0 0 0 6px #2e3d5c,0 0 0 8px #d9cfb6}
+.cloth .label .head{font-size:92px}
+.cloth .sub{margin:0;font-size:36px;line-height:1.35;max-width:16em;color:#d6d0bf}
+/* at work: a slide */
+.slide{background:#fff;box-shadow:0 1px 0 #d9d6cf,0 10px 30px rgba(0,0,0,.08);display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+.slide .eyebrow{font-size:26px;color:#6b6a66;letter-spacing:.06em}
+.slide .t{font-family:MIBold;font-size:84px;line-height:1.04;margin-top:14px}
+.slide p{font-size:26px;line-height:1.45;margin:0;color:#3a3b40}
+/* a platform sign at night */
+.night{background:#16171c;color:#f1ede3;display:flex;justify-content:space-between;align-items:baseline;gap:40px}
+.night .head{font-family:MIBold;font-size:112px}
+.night .sub{margin:0;color:#e9b44c;font-size:48px;white-space:nowrap}
+section{margin:56px 48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c23b2a;margin:0 0 22px}
+.note{font:15px/1.5 system-ui;color:#6b6a66;max-width:46em;margin:-8px 0 26px}
+/* where each trait came from */
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trait{background:#fff;border-radius:6px;padding:22px 24px 18px;box-shadow:0 1px 0 #ddd8cc}
+.trait .pair{display:flex;align-items:baseline;gap:22px}
+.trait .mine{font-size:96px;line-height:1.1}
+.trait .from{font-size:96px;line-height:1.1;color:#b3ada0}
+.trait b{display:block;font:600 14px/1.3 system-ui;margin-top:10px}
+.trait small{display:block;font:13px/1.45 system-ui;color:#6b6a66;margin-top:3px}
+.big{font-size:92px;line-height:1.16}
+.wf div{white-space:nowrap;overflow:hidden;line-height:1.3}
+.wf span{font:12px system-ui;color:#8a877f;display:inline-block;width:52px}
+.set{font-size:30px;line-height:1.5;max-width:30em}
+.eight{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 28px}
+.eight div{font-size:62px;line-height:1.1}
+.eight small{display:block;font:500 12px/1.4 system-ui;color:#756d62;margin-top:8px}
+.eight .me{color:#c23b2a}
+</style>
+
+<div class="panel title"><div class="head" contenteditable>Mine</div>
+<div class="rules"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sub" contenteditable>Seven cities, one hand</div>
+<div class="small" contenteditable>Chosen letter by letter, two at a time</div></div>
+
+<div class="panel cloth"><div class="label"><div class="head" contenteditable>Seven Cities</div></div>
+<div class="sub" contenteditable>Berlin, Tucson, Los Angeles, Portland, Amsterdam, Paris and London. Kept quietly in every letter.</div></div>
+
+<div class="panel slide"><div><div class="eyebrow" contenteditable>DESIGN REVIEW · Q4</div>
+<div class="t" contenteditable>Quiet type that still has a voice</div></div>
+<p contenteditable>Book-type wedges and a tall x-height keep small text open and readable. The lighter weight and extra spacing let it sit in a deck, a document or a dashboard without shouting.</p></div>
+
+<div class="panel night"><div class="head" contenteditable>Quayside</div>
+<div class="sub" contenteditable>Platform 7 · 23:47</div></div>
+
+<section><h2>Where each trait came from</h2>
+<p class="note">Your letter in dark, the family it came from in grey beside it.</p>
+<div class="traits">
+<div class="trait"><div class="pair"><span class="mine">bdhn</span><span class="from" style="font-family:MK">bdhn</span></div>
+<b>Wedges, from Amsterdam</b><small>Book-type wedge serifs at the tops of the stems, on b d h k l i j m n p r u and ij.</small></div>
+<div class="trait"><div class="pair"><span class="mine">xH</span><span class="from" style="font-family:MK">xH</span></div>
+<b>Proportions, from Amsterdam</b><small>The tall x-height, short ascenders and generous rounds.</small></div>
+<div class="trait"><div class="pair"><span class="mine">oen</span><span class="from" style="font-family:MK">oen</span></div>
+<b>Pen, from Amsterdam</b><small>Mokum's contrast and pen angle, so the thin strokes thin out the same way.</small></div>
+<div class="trait"><div class="pair"><span class="mine">Hm</span><span class="from" style="font-family:HB">Hm</span></div>
+<b>Weight, from London</b><small>Highbury's lighter stroke, so it works at text sizes.</small></div>
+<div class="trait"><div class="pair"><span class="mine">Q</span><span class="from" style="font-family:PR">Q</span></div>
+<b>Q, from Tucson</b><small>The brush-stroke tail that sweeps out under the bowl.</small></div>
+<div class="trait"><div class="pair"><span class="mine">17</span><span class="from" style="font-family:UG">17</span></div>
+<b>Crossed 7</b><small>The continental bar through the stem, set against Berlin's plain 7.</small></div>
+</div></section>
+
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; @ £ € $ ? ! ( )<br><span lang="nl">ij IJ ë ï ’t ’s</span> <span lang="fr">é è ê à ç œ « »</span></div></section>
+
+<section><h2>Bold</h2><div class="big" style="font-family:MIBold;font-size:80px" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>Quietly, one pair at a time</div></section>
+
+<section><h2>Sizes</h2><div class="wf" contenteditable>
+<div style="font-size:12px"><span>12</span>The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.</div>
+<div style="font-size:16px"><span>16</span>The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.</div>
+<div style="font-size:22px"><span>22</span>The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.</div>
+<div style="font-size:32px"><span>32</span>The quick brown fox jumps over the lazy dog.</div>
+<div style="font-size:48px"><span>48</span>The quick brown fox jumps over</div>
+<div style="font-size:72px"><span>72</span>The quick brown fox</div>
+</div></section>
+
+<section><h2>Running text</h2>
+<div class="set" contenteditable>Each trait here won a run of head-to-heads against the same trait from the other families. The stems come from Amsterdam, the weight from London and the Q from Tucson. A few small things were tidied by hand, like the smooth flare where a stem meets its foot and the plain bars on f and t.</div></section>
+
+<section><h2>All eight</h2>
+<div class="eight">
+<div class="me" contenteditable>Quayside<small>Mine</small></div>
+<div style="font-family:UG" contenteditable>Quayside<small>Untergrund · Berlin</small></div>
+<div style="font-family:PR" contenteditable>Quayside<small>Presidio · Tucson</small></div>
+<div style="font-family:AR" contenteditable>Quayside<small>Arroyo · Los Angeles</small></div>
+<div style="font-family:BU" contenteditable>Quayside<small>Burnside · Portland</small></div>
+<div style="font-family:MK" contenteditable>Quayside<small>Mokum · Amsterdam</small></div>
+<div style="font-family:BC" contenteditable>Quayside<small>Bûcherie · Paris</small></div>
+<div style="font-family:HB" contenteditable>Quayside<small>Highbury · London</small></div>
+</div></section>

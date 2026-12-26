@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Sonoita spacing, guided</title>
+<script src="spacing/data.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#141416;color:#ecebe7;font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.prog{flex:1;display:flex;align-items:center;gap:10px;font-size:12px;color:#9a988f}
+.prog .track{flex:1;height:4px;background:#2a2a2e;border-radius:4px;overflow:hidden}
+.prog .fill{height:100%;background:#ecebe7;width:0;transition:width .3s}
+.tb{background:#222226;border:1px solid #303035;border-radius:7px;padding:5px 12px;font-size:13px}
+.tb.on{background:#ecebe7;color:#141416;border-color:#ecebe7}
+.q{padding:4px 24px 10px;display:flex;align-items:baseline;gap:12px}
+.chip{font:600 12px system-ui;letter-spacing:.02em;background:#2a2a2e;border-radius:20px;padding:4px 10px;color:#cfccc4;white-space:nowrap}
+.q h1{font:600 20px/1.25 system-ui;margin:0}
+.opts{flex:1;display:flex;flex-direction:column;gap:10px;padding:0 24px 20px;min-height:0}
+.card{flex:1;min-height:0;position:relative;border-radius:12px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center;
+  padding:6px 26px 6px 54px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:transform .12s,box-shadow .12s;overflow:hidden}
+.card:hover{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.card.pick{box-shadow:0 0 0 3px #e9b44c;transform:scale(.995)}
+.card .key{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:600 13px system-ui;opacity:.4}
+.card{animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card .ln{white-space:pre;line-height:1.22}
+.hint{font-size:12px;color:#8d8a82;padding:0 24px 14px}
+.done{flex:1;overflow:auto;padding:30px 40px}
+.done h1{font:600 26px system-ui;margin:0 0 6px}
+.done p{color:#b9b6ad;max-width:44em;line-height:1.55}
+.done .pv{background:#f3ecdc;color:#1f1b17;border-radius:12px;padding:22px 26px;margin:18px 0}
+.done .pv .ln{white-space:pre-wrap;line-height:1.4}
+.done .pv .lab{font:600 11px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin:4px 0 2px}
+code{font:13px ui-monospace,monospace;background:#222226;padding:6px 10px;border-radius:6px;display:inline-block;margin:6px 0;color:#ecebe7}
+</style>
+
+<div class="top">
+  <div class="prog"><span id="count"></span><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button class="tb" id="undo">Undo (Z)</button>
+  <button class="tb" id="skip">Skip (S)</button>
+  <button class="tb" id="finish">Finish</button>
+</div>
+<div class="q" id="qhead"><span class="chip" id="chip"></span><h1 id="title"></h1></div>
+<div class="opts" id="opts"></div>
+<div class="hint" id="hint">Pick the one where the gaps between letters look more even. Click it or press 1 or 2. Can’t tell them apart? Skip keeps it as it is.</div>
+
+<script>
+const D = window.SPACING, UPM = 1000, REF0 = D.ref0 || 65;
+const STORE = "sonoita-spacing-guide-v1", TOOL_STORE = "sonoita-spacing-v1";
+const BGS = [["#f3ecdc", "#1f1b17"], ["#ffffff", "#16181d"], ["#e8d6b8", "#2b1d14"], ["#284034", "#efe6cf"], ["#c8803f", "#f7ecd8"], ["#16171c", "#f1ede3"]];
+const WORDS = ("adobe desert monsoon creosote saguaro ocotillo mesquite javelina quail canyon mountain river wash arroyo sunset morning window garden " +
+  "kitchen market bakery coffee bread flowers letters rhythm minimum jazz quiz quartz wax next taxi zebra puzzle kayak awkward wave vivid yearly " +
+  "judge jojoba fjord buffalo office typography alphabet onion nylon lollipop pepper ribbon giggle ugly " +
+  "panadería raspados tamarindo mercado calle barrio viejo lluvia chubasco frijoles queso cerveza tortilla harina mañana niño señor corazón " +
+  "jardín árbol pájaro guitarra música fiesta abuela cielo nube agua fuego " +
+  "Sonoita Tucson Catalina Sabino Rincon Arizona Sonora Meyer Estrella Mission Xavier Bac Presidio Santa Cruz Patagonia Elgin Oaxaca Quetzal " +
+  "Zacatecas Yuma Kino Juarez Vaquero Williams Grant").split(" ");
+const PUNCT = ["Hola, amigo.", "¿Qué tal?", "¡Ay, sí!", "«Sí»", "“Yes,” she said.", "it’s ours", "rock-and-roll", "(Tucson)", "A & B", "Wait: now; then."];
+
+// ------------------------------------------------------------ state + maths (same as sonoita/spacing.py)
+function fresh() {
+  const e = {};
+  for (const [s, v] of Object.entries(D.styles)) {
+    e[s] = { params: { ...v.params }, adjust: {} };
+    for (const [n, g] of Object.entries(v.glyphs)) if (g.adj && (g.adj[0] || g.adj[1])) e[s].adjust[n] = [...g.adj];
+  }
+  return e;
+}
+const BASIS = JSON.stringify(fresh());
+const clone = o => JSON.parse(JSON.stringify(o));
+function autoSide(depths, zh, uc, p) {
+  if (!depths || !depths.length) return p.ref;
+  const cap = p.cap * zh;
+  let sum = 0;
+  for (const d of depths) sum += d === null ? cap : Math.min(d, cap);
+  return p.ref * (1 + (uc ? p.caps : 0)) - p.k * sum / depths.length;
+}
+function sidesOf(st, s, n) {
+  const g = D.styles[s].glyphs[n], p = st[s].params, k = p.ref / REF0;
+  const b = g.mode === "auto" ? [autoSide(g.L, g.zh, g.uc, p), autoSide(g.R, g.zh, g.uc, p)] : [g.classL * k, g.classR * k];
+  const a = st[s].adjust[n] || [0, 0];
+  return [Math.round(b[0] + a[0]), Math.round(b[1] + a[1])];
+}
+function delta(st, s, n) {
+  const g = D.styles[s].glyphs[n];
+  if (!g) return [0, 0];
+  if (g.mode === "inherit") return delta(st, s, g.base);
+  const x = sidesOf(st, s, n);
+  return [x[0] - g.side[0], x[1] - g.side[1]];
+}
+const byChar = {};
+for (const s in D.styles) { byChar[s] = {}; for (const [n, g] of Object.entries(D.styles[s].glyphs)) byChar[s][g.c] = n; }
+function setText(el, text, st, s) {
+  el.textContent = "";
+  for (const ch of text) {
+    const n = byChar[s][ch];
+    if (!n) { el.appendChild(document.createTextNode(ch)); continue; }
+    const [l, r] = delta(st, s, n), sp = document.createElement("span");
+    sp.textContent = ch;
+    if (l) sp.style.marginLeft = l / UPM + "em";
+    if (r) sp.style.marginRight = r / UPM + "em";
+    el.appendChild(sp);
+  }
+}
+
+// ------------------------------------------------------------ the questions
+const R = "Regular", B = "Bold";
+const PARA = ["Sonoita sits high in the grasslands southeast of Tucson.", "The monsoon arrives in the afternoon, and after rain", "the road smells of creosote. Raspados de mango y tamarindo."];
+const STEPS = [
+  { id: "ref", s: R, chip: "Overall", title: "Which is more comfortable to read?", key: "ref", how: "add", d: 4, lines: () => PARA },
+  { id: "k", s: R, chip: "Round letters", title: "Where do the round letters sit more evenly?", key: "k", how: "mul", d: 0.15,
+    lines: () => ["nnnonnn  ooonooo  dodo", "HHHOHHH  OOOHOOO", "moon onion door  Sonora Oaxaca"] },
+  { id: "cap", s: R, chip: "Open letters", title: "Which has more even gaps?", key: "cap", how: "mul", d: 0.25,
+    lines: () => ["nnrnn  nntnn  nncnn  nnvnn", "HHTHH  HHLHH  HHAHH  HHVHH", "Tucson river Lava cactus Arroyo"] },
+  { id: "caps", s: R, chip: "Capitals", title: "Which capitals look better spaced?", key: "caps", how: "add", d: 0.03, min: -0.05,
+    lines: () => ["TUCSON · SONOITA · ARIZONA", "Mission San Xavier del Bac", "Calle Meyer 1775 · Barrio Viejo"] },
+];
+// then every letter on its own, in the Regular
+const LETTERS = [..."abcdefghijklmnopqrstuvwxyz", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", ..."0123456789", ..."., :;!?¡¿-’“”()&«»"].filter(c => c.trim() && byChar[R][c]);
+function kindOf(c) {
+  if (/[a-zß]/.test(c)) return "lc";
+  if (/[A-Z]/.test(c)) return "uc";
+  if (/[0-9]/.test(c)) return "fig";
+  return "punct";
+}
+function letterLines(c) {
+  const k = kindOf(c);
+  let w;
+  if (k === "lc") w = WORDS.filter(x => x.includes(c)).slice(0, 4);
+  else if (k === "uc") w = WORDS.filter(x => x[0].toLowerCase() === c.toLowerCase()).map(x => x[0].toUpperCase() + x.slice(1)).slice(0, 3).concat(WORDS.filter(x => x.includes(c.toLowerCase())).slice(0, 1).map(x => x.toUpperCase()));
+  else if (k === "fig") w = ["1775", "2026", "85719", `H${c}H`];
+  else w = PUNCT.filter(x => x.includes(c)).slice(0, 3);
+  if (!w.length) w = [`n${c}n`, `H${c}H`];
+  const ctrl = k === "lc" ? `nnn${c}nnn  ooo${c}ooo` : k === "uc" ? `HHH${c}HHH  OOO${c}OOO` : k === "fig" ? `000${c}000  111${c}111` : `nn${c}nn  HH${c}HH`;
+  return [ctrl, [...new Set(w)].join("  ")];
+}
+const KIND = { lc: "Letter", uc: "Capital", fig: "Figure", punct: "Mark" };
+for (const c of LETTERS) STEPS.push({ id: "L:" + c, s: R, chip: `${KIND[kindOf(c)]} ${c}`, title: "Which spacing looks more even?", glyph: byChar[R][c], how: "letter", d: 5, lines: () => letterLines(c) });
+const LAST = { id: "bold", s: B, chip: "Bold", title: "Which Bold is more comfortable to read?", key: "ref", how: "add", d: 4, lines: () => PARA, carry: true };
+
+STEPS.push(LAST);
+
+// ------------------------------------------------------------ progress
+// Every screen is two cards: a step tighter and a step looser.
+// The one you tap is kept, then on to the next.
+let st = fresh(), at = 0, hist = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE));
+  if (saved && saved.basis === BASIS && saved.v === 4) ({ st, at, hist } = saved);
+} catch (e) {}
+function save() {
+  localStorage.setItem(STORE, JSON.stringify({ v: 4, basis: BASIS, st, at, hist }));
+  // the fine-tune tool opens on the same settings
+  localStorage.setItem(TOOL_STORE, JSON.stringify({ basis: BASIS, edits: st }));
+}
+function current(step) {
+  return step.how === "letter" ? 0 : st[step.s].params[step.key];
+}
+function values(step) {
+  const v = current(step), d = step.d;
+  const lo = step.min ?? (step.how === "letter" ? -1e9 : 0);
+  return step.how === "mul" ? [+(v * (1 - d)).toFixed(3), +(v * (1 + d)).toFixed(3)]
+    : [Math.max(lo, +(v - d).toFixed(3)), +(v + d).toFixed(3)];
+}
+function carry(s0) {
+  // the Bold starts from everything chosen for the Regular
+  const t = clone(s0);
+  for (const key of ["k", "cap", "caps"]) t[B].params[key] = t[R].params[key];
+  t[B].params.ref = t[R].params.ref * D.styles[B].params.ref / D.styles[R].params.ref;
+  t[B].adjust = clone(t[R].adjust);
+  t.__carried = true;
+  return t;
+}
+function applied(step, val) {
+  const t = clone(st);
+  if (step.how === "letter") {
+    const a = t[step.s].adjust[step.glyph] ? [...t[step.s].adjust[step.glyph]] : [0, 0];
+    a[0] += val; a[1] += val;
+    if (a[0] || a[1]) t[step.s].adjust[step.glyph] = a; else delete t[step.s].adjust[step.glyph];
+  } else {
+    t[step.s].params[step.key] = val;
+  }
+  return t;
+}
+
+// ------------------------------------------------------------ drawing
+const $ = id => document.getElementById(id);
+const css = Object.keys(D.styles).map(s => `@font-face{font-family:S_${s};src:url(${D.styles[s].font})}`).join("");
+document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
+function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function order(n, seed) {
+  const idx = [...Array(n).keys()];
+  let h = seed;
+  for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+let shown = [];
+function draw() {
+  const total = STEPS.length;
+  $("count").textContent = `${Math.min(at + 1, total)} of ${total}`;
+  if (at >= total) { $("fill").style.width = "100%"; return finish(); }
+  const step = STEPS[at];
+  if (step.carry && !st.__carried) { st = carry(st); save(); }
+  const vals = values(step);
+  $("fill").style.width = (at / total * 100) + "%";
+  $("chip").textContent = step.chip;
+  $("title").textContent = step.title;
+  const [bg, fg] = BGS[hash(step.id) % BGS.length];
+  document.documentElement.style.setProperty("--bg", bg);
+  document.documentElement.style.setProperty("--fg", fg);
+  const box = $("opts");
+  box.textContent = "";
+  shown = order(vals.length, hash(step.id)).map(i => vals[i]);
+  const lines = step.lines();
+  shown.forEach((v, k) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<span class="key">${k + 1}</span>`;
+    const t = applied(step, v);
+    for (const text of lines) {
+      const d = document.createElement("div");
+      d.className = "ln"; d.style.fontFamily = "S_" + step.s;
+      setText(d, text, t, step.s);
+      card.appendChild(d);
+    }
+    card.addEventListener("click", () => pick(k));
+    box.appendChild(card);
+  });
+  fit();
+}
+function fit() {
+  const cards = [...document.querySelectorAll(".card")];
+  if (!cards.length) return;
+  const nl = cards[0].querySelectorAll(".ln").length;
+  const h = cards[0].clientHeight - 12;
+  let size = Math.min(110, h / (nl * 1.22));
+  cards.forEach(c => c.querySelectorAll(".ln").forEach(l => (l.style.fontSize = size + "px")));
+  let k = 1;
+  cards.forEach(c => {
+    const w = c.clientWidth - 80;
+    c.querySelectorAll(".ln").forEach(l => (k = Math.min(k, w / l.scrollWidth)));
+  });
+  if (k < 1) cards.forEach(c => c.querySelectorAll(".ln").forEach(l => (l.style.fontSize = size * k * 0.98 + "px")));
+}
+let busy = false;
+function pick(k) {
+  if (busy) return;  // one pick per screen, even on a fast double press
+  busy = true;
+  const step = STEPS[at], v = shown[k];
+  document.querySelectorAll(".card")[k].classList.add("pick");
+  hist.push({ st: clone(st), at });
+  st = applied(step, v); at++;
+  save();
+  setTimeout(() => { busy = false; draw(); }, 220);
+}
+function skip() {
+  hist.push({ st: clone(st), at });
+  at++; save(); draw();
+}
+function undo() {
+  const h = hist.pop();
+  if (!h) return;
+  ({ st, at } = h);
+  save(); show(true); draw();
+}
+function exportJSON() {
+  const out = {};
+  for (const s of Object.keys(D.styles)) {
+    const adjust = {};
+    for (const [n, a] of Object.entries(st[s].adjust)) if (a[0] || a[1]) adjust[n] = a;
+    out[s] = { params: st[s].params, adjust };
+  }
+  return JSON.stringify(out, null, 1);
+}
+function show(on) {
+  for (const id of ["qhead", "opts", "hint"]) $(id).style.display = on ? "" : "none";
+  const d = document.querySelector(".done"); if (d) d.remove();
+}
+function finish() {
+  show(false);
+  $("fill").style.width = "100%";
+  const d = document.createElement("div");
+  d.className = "done";
+  const touched = Object.keys(st[R].adjust).length;
+  d.innerHTML = `<h1>Your spacing is ready</h1>
+    <p>${touched ? `You moved ${touched} letter${touched > 1 ? "s" : ""} by hand. ` : ""}Save it, then I'll build it into both weights.</p>
+    <button class="tb on" id="dl">Save spacing.json</button>
+    <p>Then run this, or tell me it's saved:<br><code>.venv/bin/python make_spacing.py ~/Downloads/spacing.json</code></p>
+    <div class="pv"><div class="lab">Before</div><div id="pb"></div><div class="lab" style="margin-top:14px">Now</div><div id="pa"></div></div>
+    <p>To fine-tune a single side later, <a href="spacing.html" style="color:#e9b44c">the spacing tool</a> opens on these settings.</p>`;
+  document.body.appendChild(d);
+  const fresh0 = fresh();
+  for (const [id, state] of [["pb", fresh0], ["pa", st]]) {
+    for (const text of PARA) {
+      const l = document.createElement("div");
+      l.className = "ln"; l.style.fontFamily = "S_Regular"; l.style.fontSize = "30px";
+      setText(l, text, state, R); $(id).appendChild(l);
+    }
+  }
+  $("dl").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([exportJSON()], { type: "application/json" }));
+    a.download = "spacing.json"; a.click();
+  });
+}
+$("undo").addEventListener("click", undo);
+$("skip").addEventListener("click", skip);
+$("finish").addEventListener("click", () => { at = STEPS.length; save(); draw(); });
+document.addEventListener("keydown", ev => {
+  if (ev.metaKey || ev.ctrlKey) return;
+  const n = parseInt(ev.key);
+  if (n >= 1 && n <= shown.length && at < STEPS.length) pick(n - 1);
+  else if (ev.key.toLowerCase() === "z") undo();
+  else if (ev.key.toLowerCase() === "s" && at < STEPS.length) skip();
+});
+addEventListener("resize", fit);
+const q = new URLSearchParams(location.search);
+if (q.has("at")) { at = Math.min(STEPS.length, parseInt(q.get("at"))); }
+document.fonts.ready.then(draw);
+draw();
+</script>
+</html>

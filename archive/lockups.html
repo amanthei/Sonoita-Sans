@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Seven cities in print</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Untergrund;src:url(fonts/Untergrund-Regular.ttf);font-weight:400}
+@font-face{font-family:Untergrund;src:url(fonts/Untergrund-Bold.ttf);font-weight:700}
+@font-face{font-family:Presidio;src:url(fonts/Presidio-Regular.ttf);font-weight:400}
+@font-face{font-family:Presidio;src:url(fonts/Presidio-Bold.ttf);font-weight:700}
+@font-face{font-family:Arroyo;src:url(fonts/Arroyo-Regular.ttf);font-weight:400}
+@font-face{font-family:Arroyo;src:url(fonts/Arroyo-Bold.ttf);font-weight:700}
+@font-face{font-family:Burnside;src:url(fonts/Burnside-Regular.ttf);font-weight:400}
+@font-face{font-family:Burnside;src:url(fonts/Burnside-Bold.ttf);font-weight:700}
+@font-face{font-family:Mokum;src:url(fonts/Mokum-Regular.ttf);font-weight:400}
+@font-face{font-family:Mokum;src:url(fonts/Mokum-Bold.ttf);font-weight:700}
+@font-face{font-family:Bucherie;src:url(fonts/Bucherie-Regular.ttf);font-weight:400}
+@font-face{font-family:Bucherie;src:url(fonts/Bucherie-Bold.ttf);font-weight:700}
+@font-face{font-family:Highbury;src:url(fonts/Highbury-Regular.ttf);font-weight:400}
+@font-face{font-family:Highbury;src:url(fonts/Highbury-Bold.ttf);font-weight:700}
+
+:root{
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6df;color:#18181b;font:15px/1.45 Highbury,system-ui,sans-serif}
+.U{font-family:Untergrund}.P{font-family:Presidio}.L{font-family:Arroyo}.B{font-family:Burnside}
+.M{font-family:Mokum}.F{font-family:Bucherie}.H{font-family:Highbury}
+.b{font-weight:700}
+.U,.P,.L,.B,.M,.F,.H{font-synthesis:none}
+header{padding:56px 56px 20px}
+header h1{font:700 64px/1 Highbury;margin:0}
+header p{color:#6f6b62;max-width:44em;margin:12px 0 0}
+.scene{margin:28px 56px;border-radius:14px;position:relative;overflow:hidden;padding:56px;display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end;justify-content:center}
+.scene::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none;mix-blend-mode:multiply}
+.tag{position:absolute;left:22px;top:18px;font:700 11px Highbury;letter-spacing:.12em;text-transform:uppercase;opacity:.55;z-index:2}
+.cap{font:12.5px/1.35 Highbury;color:inherit;opacity:.6;text-align:center;margin-top:12px}
+.paper{background:#fbfaf6;box-shadow:0 1px 1px rgba(0,0,0,.08),0 12px 30px rgba(0,0,0,.18);position:relative}
+.paper::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
+
+/* 1 stationery: Highbury */
+.desk{background:linear-gradient(160deg,#cfd3d4,#b9bec0)}
+.letter{width:430px;height:608px;padding:46px 48px;display:flex;flex-direction:column;transform:rotate(-1.2deg)}
+.letter .mast{display:flex;justify-content:space-between;align-items:flex-start}
+.mark{display:inline-flex;align-items:center;gap:10px}
+.mark .seal{width:38px;height:38px;border-radius:50%;background:#5b2d8e;color:#fff;display:grid;place-items:center;font:700 17px/1 Highbury;letter-spacing:-.02em}
+.letter .name{font:700 25px/1 Highbury;letter-spacing:.01em}
+.letter .addr{font:400 10.5px/1.5 Highbury;text-align:right;color:#55535c}
+.letter .date{font:400 11.5px Highbury;margin:58px 0 20px;color:#55535c}
+.letter .body{font:400 13px/1.62 Highbury;color:#26252b}
+.letter .body p{margin:0 0 11px}
+.letter .sg{font:700 15px Highbury;margin-top:14px}
+.letter .foot{margin-top:auto;border-top:1.5px solid #5b2d8e;padding-top:9px;display:flex;justify-content:space-between;font:400 9.5px Highbury;color:#6c6a72;letter-spacing:.03em}
+.stack{display:flex;flex-direction:column;gap:30px;align-items:center}
+.env{width:440px;height:220px;padding:26px 30px;transform:rotate(1.5deg)}
+.env .from{font:700 12px Highbury;color:#5b2d8e;display:flex;gap:8px;align-items:center}
+.env .from .seal{width:22px;height:22px;font-size:10px}
+.env .to{position:absolute;left:190px;top:112px;font:400 15px/1.45 Highbury}
+.env .stamp{position:absolute;right:26px;top:22px;width:54px;height:64px;background:#b5121b;color:#fff;font:700 13px Highbury;display:grid;place-items:center;outline:3px dotted #fbfaf6;outline-offset:-3px}
+.cards{display:flex;gap:22px}
+.bcard{width:290px;height:170px;padding:22px 24px;display:flex;flex-direction:column}
+.bcard.front{transform:rotate(-2deg)}
+.bcard .who{font:700 20px Highbury;margin-top:auto}
+.bcard .role{font:400 12px Highbury;color:#6c6a72}
+.bcard .det{font:400 10.5px/1.5 Highbury;color:#55535c;margin-top:10px}
+.bcard.back{background:#5b2d8e;color:#fff;display:grid;place-items:center;transform:rotate(3deg)}
+.bcard.back .mono{font:700 74px/1 Highbury;letter-spacing:-.02em}
+
+/* 2 correspondence: Untergrund */
+.green{background:linear-gradient(170deg,#2f4a3d,#223a2f);color:#e9e4d3}
+.slip{width:520px;height:250px;padding:28px 34px;transform:rotate(-1deg);color:#1b1b1b;background:#f4efe1}
+.slip .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #1b1b1b;padding-bottom:8px}
+.slip .pn{font:700 34px/1 Untergrund;letter-spacing:.01em}
+.slip .no{font:400 14px Untergrund}
+.slip .mfg{font:400 32px/1.1 Untergrund;margin-top:34px}
+.slip .ad{position:absolute;bottom:22px;left:34px;right:34px;display:flex;justify-content:space-between;font:400 13px Untergrund;color:#4a4740}
+.slip .bar{position:absolute;right:0;top:0;bottom:0;width:16px;background:#e4b100}
+.ticket{width:210px;height:360px;background:#f0e7c4;color:#1b1b1b;padding:20px 18px;transform:rotate(4deg);display:flex;flex-direction:column}
+.ticket .h{font:700 21px/1.05 Untergrund;text-transform:uppercase;letter-spacing:.02em}
+.ticket .r{display:flex;justify-content:space-between;font:400 15px Untergrund;border-top:1.5px dashed #1b1b1b80;padding:7px 0}
+.ticket .big{font:700 50px/1 Untergrund;margin:auto 0 54px;white-space:nowrap}
+.ticket .tear{position:absolute;left:0;right:0;bottom:46px;border-top:2px dashed #1b1b1b55}
+.ticket .stub{position:absolute;left:18px;bottom:16px;font:400 12px Untergrund;opacity:.8}
+
+/* 3 bottles */
+.shelf{background:linear-gradient(#efe8dc 0,#efe8dc 82%,#8a6446 82%,#6e4d34 100%);padding-bottom:40px;color:#3b2f25}
+.shelf .cap{color:#f6ead8;opacity:.85}
+.bot{position:relative;display:flex;flex-direction:column;align-items:center}
+.bot svg{display:block;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.lab{position:absolute;left:50%;transform:translateX(-50%);text-align:center;overflow:hidden}
+.lab::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+/* Paris wine: an enamel plaque for a label */
+.l-fr{top:250px;width:124px;height:176px;background:#22468c;color:#f6f4ee;border-radius:5px;box-shadow:inset 0 0 0 3px #22468c,inset 0 0 0 4.5px #f6f4ee,inset 0 0 0 7px #2f6b4b;padding:16px 8px 0}
+.l-fr .s{font:400 9.5px Bucherie;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.l-fr .n{font:400 25px/1 Bucherie;margin:9px 0 6px}
+.l-fr .v{font:400 10px/1.35 Bucherie;opacity:.9}
+.l-fr .y{font:700 19px Bucherie;margin-top:6px}
+/* Tucson wine */
+.l-az{top:244px;width:126px;height:186px;background:#efe2c8;color:#4b2316;border-radius:2px;padding:14px 8px}
+.l-az .s{font:400 10px Presidio;letter-spacing:.1em;text-transform:uppercase;color:#9b3d1e}
+.l-az .n{font:700 27px/0.95 Presidio;margin:8px 0 4px;color:#4b2316}
+.l-az .rule{height:5px;background:#b4532a;margin:8px 10px;border-radius:3px}
+.l-az .v{font:400 12px/1.25 Presidio}
+.l-az .y{font:700 15px Presidio;margin-top:6px;color:#9b3d1e}
+/* Amsterdam jenever stoneware */
+.l-nl{top:150px;width:122px;height:176px;background:#f3ead2;color:#1d1a16;border:2px solid #1d1a16;padding:10px 6px}
+.l-nl .s{font:400 11px Mokum;letter-spacing:.06em}
+.l-nl .n{font:700 25px/0.95 Mokum;margin:6px 0}
+.l-nl .red{background:#b8202c;color:#f3ead2;font:700 10.5px/1.2 Mokum;letter-spacing:.06em;padding:3px 0;margin:6px -6px}
+.l-nl .v{font:400 11px/1.3 Mokum}
+/* Portland can */
+.can{width:128px;height:236px;border-radius:13px/9px;background:linear-gradient(90deg,#26553a 0,#3b7a53 22%,#5c9a72 34%,#2f6646 60%,#1f4a32 100%);position:relative;overflow:hidden;box-shadow:0 14px 16px rgba(0,0,0,.25);color:#f1ead6;text-align:center}
+.can::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,#9aa0a2,#e6e8e8 30%,#b8bcbd 60%,#8b9193);border-radius:13px/9px 13px/9px 0 0}
+.can::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#8b9193,#d9dcdc 30%,#9aa0a2)}
+.can .in{position:absolute;inset:30px 8px 18px;display:flex;flex-direction:column;align-items:center}
+.can .s{font:400 11px Burnside;letter-spacing:.08em;opacity:.85}
+.can .n{font:700 36px/0.92 Burnside;margin:10px 0 6px}
+.can .drops{font:700 20px Burnside;letter-spacing:.3em;color:#d9c76a}
+.can .v{font:400 12px/1.25 Burnside;margin-top:auto}
+/* LA hot sauce */
+.l-la{top:132px;width:76px;height:118px;background:#f3c533;color:#5c1230;border-radius:3px;padding:8px 3px}
+.l-la .n{font:700 22px/0.92 Arroyo;color:#c3245d}
+.l-la .s{font:400 10px/1.2 Arroyo;margin-top:5px}
+.l-la .hot{font:700 10px Arroyo;background:#c3245d;color:#f3c533;margin:6px -3px 0;padding:2px 0}
+
+/* 4 posters */
+.wall{background:#d7d1c4;align-items:flex-start;gap:26px}
+.poster{width:286px;height:430px;position:relative;overflow:hidden;box-shadow:0 2px 2px rgba(0,0,0,.08),0 16px 34px rgba(0,0,0,.22)}
+.poster::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+.p-ber{background:#f2c200;color:#141414;padding:26px 24px;display:flex;flex-direction:column}
+.p-ber .k{font:400 15px Untergrund;letter-spacing:.06em;text-transform:uppercase}
+.p-ber .t{font:700 50px/0.92 Untergrund;margin-top:auto}
+.p-ber .line{height:10px;background:#141414;margin:16px 0}
+.p-ber .d{font:400 17px/1.3 Untergrund}
+.p-ber .yr{position:absolute;top:54px;right:-6px;font:700 104px/0.8 Untergrund;color:#141414;opacity:.12}
+.p-ams{background:#efe6cf;color:#191613;padding:22px 20px;text-align:center;display:flex;flex-direction:column}
+.p-ams .k{font:400 15px Mokum;letter-spacing:.2em;text-transform:uppercase}
+.p-ams .rule{height:10px;background:#b8202c;margin:10px 0}
+.p-ams .t{font:700 58px/0.88 Mokum;letter-spacing:-.01em;margin:4px 0}
+.p-ams .m{font:400 19px/1.2 Mokum}
+.p-ams .ft{font:700 17px Mokum;margin-top:auto;display:flex;justify-content:space-between;border-top:3px solid #191613;padding-top:8px}
+.p-ldn{background:#fbfaf6;color:#151519;padding:24px 22px;display:flex;flex-direction:column}
+.p-ldn .plate{border:3px solid #151519;outline:2px solid #151519;outline-offset:4px;padding:16px 10px 12px;text-align:center;margin:8px 6px 0}
+.p-ldn .plate .w{font:400 11px Highbury;letter-spacing:.16em}
+.p-ldn .plate .s{font:400 40px/1 Highbury;letter-spacing:.02em;margin:5px 0}
+.p-ldn .plate .ec{font:700 17px Highbury;color:#b5121b}
+.p-ldn .t{font:700 38px/1 Highbury;margin-top:auto}
+.p-ldn .d{font:400 14px/1.4 Highbury;color:#4c4a52;margin-top:10px}
+.p-ldn .when{display:flex;justify-content:space-between;font:700 13px Highbury;border-top:2px solid #b5121b;padding-top:8px;margin-top:14px;color:#b5121b}
+.p-par{background:#1f3f80;color:#f5f1e6;padding:28px 24px;display:flex;flex-direction:column}
+.p-par .k{font:400 12px Bucherie;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.p-par .t{font:400 60px/0.95 Bucherie;margin-top:18px}
+.p-par .q{font:400 18px/1.4 Bucherie;margin-top:22px;opacity:.92}
+.p-par .w{margin-top:auto;font:700 30px Bucherie}
+.p-par .d{font:400 14px Bucherie;opacity:.85;border-top:1px solid #f5f1e680;padding-top:8px;margin-top:6px}
+
+/* 5 menus and signs */
+.street{background:linear-gradient(#b9c8cf,#9fb2bb);align-items:center}
+.truck{width:420px;background:#f7f2e4;border:9px solid #d8323f;border-radius:10px;padding:20px 24px;color:#2a1c18;box-shadow:0 16px 30px rgba(0,0,0,.25);transform:rotate(-1deg)}
+.truck .n{font:700 46px/0.95 Arroyo;color:#d8323f;text-align:center}
+.truck .s{font:400 15px Arroyo;text-align:center;color:#1f6f6a;margin:4px 0 12px}
+.truck .it{display:flex;align-items:baseline;font:400 23px/1.45 Arroyo}
+.truck .it i{flex:1;border-bottom:2px dotted #2a1c1855;margin:0 8px;transform:translateY(-6px)}
+.truck .it b{font-weight:700}
+.truck .ft{margin-top:12px;background:#f3c533;font:700 17px Arroyo;text-align:center;padding:6px;border-radius:4px}
+.sign{width:400px;background:#2f8f8a;color:#fbf1de;border-radius:6px;padding:24px 22px 20px;text-align:center;box-shadow:inset 0 0 0 5px #2f8f8a,inset 0 0 0 8px #fbf1de,0 16px 30px rgba(0,0,0,.25)}
+.sign .k{font:400 14px Presidio;letter-spacing:.24em;text-transform:uppercase}
+.sign .n{font:700 58px/0.95 Presidio;margin:6px 0 6px}
+.sign .st{height:6px;width:150px;background:#f3c56d;border-radius:3px;margin:8px auto 12px}
+.sign .i{font:400 20px Presidio}
+.sign .d{display:inline-block;margin-top:12px;background:#c05a2c;padding:5px 16px;border-radius:3px;font:700 15px Presidio;letter-spacing:.1em}
+.slate{width:330px;background:#2a2b29;color:#f1efe8;padding:24px 26px;border:12px solid #7b5737;border-radius:4px;box-shadow:0 16px 30px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+.slate .n{font:400 38px/1 Bucherie;text-align:center}
+.slate .s{font:400 13px Bucherie;text-align:center;letter-spacing:.2em;opacity:.7;margin:6px 0 14px}
+.slate .it{display:flex;justify-content:space-between;font:400 20px/1.6 Bucherie;opacity:.94}
+.slate .pd{font:400 18px/1.35 Bucherie;margin-top:12px;border-top:1px dashed #f1efe866;padding-top:10px;text-align:center}
+
+/* 6 books */
+.table{background:linear-gradient(160deg,#a5795a,#8d6347);align-items:flex-end;color:#f3e9dc}
+.book{width:230px;height:345px;position:relative;box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 18px 30px rgba(0,0,0,.3);padding:26px 22px;display:flex;flex-direction:column;overflow:hidden}
+.book::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+.bk-pdx{background:#2e5e46;color:#efe7d2}
+.bk-pdx .t{font:400 46px/0.95 Burnside;margin-top:40px}
+.bk-pdx .rain{font:400 22px/0.8 Burnside;color:#b5cfa6;letter-spacing:.25em;margin-top:18px}
+.bk-pdx .a{font:700 17px Burnside;margin-top:auto}
+.bk-pdx .g{font:400 12px Burnside;opacity:.75}
+.mark2{width:62px;height:300px;background:#efe7d2;color:#2e5e46;padding:14px 6px;box-shadow:0 12px 20px rgba(0,0,0,.25);position:relative;transform:rotate(-4deg);display:flex;flex-direction:column;align-items:center}
+.mark2 .v{writing-mode:vertical-rl;font:700 22px Burnside;margin-top:24px}
+.mark2 .s{writing-mode:vertical-rl;font:400 12px Burnside;margin-top:auto;opacity:.8}
+.mark2::before{content:"";position:absolute;top:10px;width:10px;height:10px;border-radius:50%;background:#8d6347;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.bk-fr{background:#f3efe4;color:#22468c;text-align:center;align-items:center}
+.bk-fr .k{font:400 11px Bucherie;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.bk-fr .t{font:400 40px/1.02 Bucherie;margin-top:54px}
+.bk-fr .orn{font:400 24px Bucherie;margin:16px 0}
+.bk-fr .a{font:400 16px Bucherie;margin-top:auto}
+.bk-fr .ed{font:400 10px Bucherie;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.bk-nl{background:#b8202c;color:#f3ead2;text-align:center}
+.bk-nl .a{font:400 16px Mokum;letter-spacing:.12em;text-transform:uppercase}
+.bk-nl .box{border:3px solid #f3ead2;padding:22px 8px;margin-top:38px}
+.bk-nl .t{font:700 40px/0.95 Mokum}
+.bk-nl .g{font:400 14px Mokum;margin-top:8px}
+.bk-nl .u{font:400 12px Mokum;margin-top:auto;letter-spacing:.1em}
+.spines{display:flex;align-items:flex-end;gap:0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.3))}
+.sp{width:46px;display:flex;flex-direction:column;align-items:center;padding:10px 0;border-radius:2px 2px 0 0}
+.sp .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:20px;white-space:nowrap}
+.sp .p{font-size:10px;margin-top:auto;letter-spacing:.05em}
+
+/* 7 small things */
+.bar{background:#26231f;color:#ece5d6;gap:26px}
+.matches{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.mb{width:118px;height:176px;border-radius:5px;position:relative;overflow:hidden;box-shadow:0 12px 20px rgba(0,0,0,.45);padding:16px 10px;text-align:center;display:flex;flex-direction:column}
+.mb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(0,0,0,.18);border-top:1px solid rgba(255,255,255,.2)}
+.mb::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+.mb .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.mb .n{font-size:28px;line-height:.95;margin:auto 0}
+.mb .c{font-size:10px;margin-bottom:28px;opacity:.85}
+.stamps{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
+.stp{width:108px;height:132px;padding:9px;position:relative;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));
+  background:radial-gradient(circle,#26231f 3.2px,#f7f3e8 3.7px) -1px -1px/10px 10px}
+.stp .in{box-shadow:0 0 0 3px #f7f3e8}
+.stp .in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:8px 7px;text-align:left}
+.stp .v{font-size:24px;line-height:1}
+.stp .c{font-size:12px;line-height:1.1}
+.stp .g{font-size:48px;line-height:.8;text-align:right}
+footer{padding:20px 56px 60px;color:#6f6b62;font-size:13px}
+</style>
+
+<header>
+  <h1>Seven cities in print</h1>
+  <p>Each family in the kind of work it was made for, set as it would be used. All brands, names and prices here are made up.</p>
+</header>
+
+<!-- 1 · STATIONERY · HIGHBURY -->
+<div class="scene desk">
+  <div class="tag">Stationery · Highbury</div>
+  <div>
+    <div class="paper letter">
+      <div class="mast">
+        <div class="mark"><div class="seal">A&amp;V</div><div class="name">Ashby &amp; Vale</div></div>
+        <div class="addr">Design &amp; research<br>14 Church Lane<br>London E11</div>
+      </div>
+      <div class="date">24 December 2026</div>
+      <div class="body">
+        <p>Dear Sam,</p>
+        <p>Thank you for walking the City with us last week. The street plates on Cheapside and Poultry were where this project started, so it felt right to finish there.</p>
+        <p>The first proofs will be with you on Monday. We’ve kept the figures tabular and the £ sign close, so the quarterly tables line up without extra work.</p>
+        <p>Warm wishes for the holidays,</p>
+      </div>
+      <div class="sg">R. Vale</div>
+      <div class="foot"><span>ashbyandvale.example</span><span>020 7946 0018</span><span>Registered in England</span></div>
+    </div>
+    <div class="cap">Letterhead, Regular and Bold</div>
+  </div>
+  <div class="stack">
+    <div>
+      <div class="paper env">
+        <div class="from"><span class="mark"><span class="seal">A&amp;V</span></span>Ashby &amp; Vale, London E11</div>
+        <div class="stamp">1st</div>
+        <div class="to">Sam Okafor<br>3 Fieldway Road<br>London N5</div>
+      </div>
+      <div class="cap">DL envelope</div>
+    </div>
+    <div>
+      <div class="cards">
+        <div class="paper bcard front">
+          <div class="mark"><div class="seal" style="width:28px;height:28px;font-size:12px">A&amp;V</div></div>
+          <div class="who">R. Vale</div>
+          <div class="role">Partner, design</div>
+          <div class="det">r.vale@ashbyandvale.example<br>020 7946 0018 · London E11</div>
+        </div>
+        <div class="paper bcard back"><div class="mono">A&amp;V</div></div>
+      </div>
+      <div class="cap">Business cards, front and back</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 · CORRESPONDENCE · UNTERGRUND -->
+<div class="scene green">
+  <div class="tag">Correspondence · Untergrund</div>
+  <div>
+    <div class="paper slip" lang="de">
+      <div class="top"><div class="pn">Pension Gleisdreieck</div><div class="no">Nr. 12</div></div>
+      <div class="mfg">Mit freundlichen Grüßen</div>
+      <div class="ad"><span>Möckernstraße 9 · Berlin</span><span>seit 1902</span></div>
+      <div class="bar"></div>
+    </div>
+    <div class="cap">Compliments slip</div>
+  </div>
+  <div>
+    <div class="paper ticket" lang="de">
+      <div class="h">Licht&shy;spiele am Gleis</div>
+      <div style="height:14px"></div>
+      <div class="r"><span>Reihe</span><span>7</span></div>
+      <div class="r"><span>Platz</span><span>14</span></div>
+      <div class="r"><span>Beginn</span><span>21:30</span></div>
+      <div class="big">8,50 €</div>
+      <div class="tear"></div>
+      <div class="stub">Kontrollabschnitt · Nr. 004417</div>
+    </div>
+    <div class="cap">Cinema ticket</div>
+  </div>
+</div>
+
+<!-- 3 · BOTTLES -->
+<div class="scene shelf">
+  <div class="tag">Bottles and cans</div>
+  <div class="bot">
+    <svg width="160" height="480" viewBox="0 0 160 480"><defs>
+      <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#1c2a1f"/><stop offset=".28" stop-color="#3c5a44"/><stop offset=".36" stop-color="#5f7d66"/><stop offset=".55" stop-color="#28402f"/><stop offset="1" stop-color="#121c15"/></linearGradient>
+      <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#3a0e12"/><stop offset=".35" stop-color="#8e2430"/><stop offset="1" stop-color="#3a0e12"/></linearGradient></defs>
+      <path d="M64,0H96V20H98V120C98,160 150,170 150,215V462Q150,478 134,478H26Q10,478 10,462V215C10,170 62,160 62,120V20H64Z" fill="url(#gw)"/>
+      <path d="M64,0H96V20H98V96H62V20H64Z" fill="url(#gf)"/></svg>
+    <div class="lab l-fr" lang="fr"><div class="s">Vin de France</div><div class="n">Rive Gauche</div><div class="v">Rouge · Mis en bouteille à Paris<br>75 cl · 12,5 % vol.</div><div class="y">2023</div></div>
+    <div class="cap">Bûcherie · wine</div>
+  </div>
+  <div class="bot">
+    <svg width="160" height="480" viewBox="0 0 160 480"><defs>
+      <linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#2a1410"/><stop offset=".28" stop-color="#5a2c20"/><stop offset=".36" stop-color="#7d4a3a"/><stop offset=".55" stop-color="#43201a"/><stop offset="1" stop-color="#1e0e0b"/></linearGradient></defs>
+      <path d="M66,0H94V18H96V140C96,175 148,188 148,232V462Q148,478 132,478H28Q12,478 12,462V232C12,188 64,175 64,140V18H66Z" fill="url(#ga)"/>
+      <path d="M66,0H94V18H96V86H64V18H66Z" fill="#c4a15a"/></svg>
+    <div class="lab l-az"><div class="s">Cochise County, Arizona</div><div class="n">Desierto Alto</div><div class="rule"></div><div class="v">Garnacha<br>grown at 4,500 feet</div><div class="y">2022</div></div>
+    <div class="cap">Presidio · wine</div>
+  </div>
+  <div class="bot">
+    <svg width="170" height="400" viewBox="0 0 170 400"><defs>
+      <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#6f5838"/><stop offset=".3" stop-color="#b99a68"/><stop offset=".4" stop-color="#d2b685"/><stop offset=".65" stop-color="#94784d"/><stop offset="1" stop-color="#5a4529"/></linearGradient></defs>
+      <path d="M72,0H98V12H100V34C134,44 152,66 152,104V378Q152,396 134,396H36Q18,396 18,378V104C18,66 36,44 70,34V12H72Z" fill="url(#gs)"/>
+      <path d="M100,40 C128,48 140,66 132,92" fill="none" stroke="#7a6140" stroke-width="9" stroke-linecap="round"/></svg>
+    <div class="lab l-nl" lang="nl"><div class="s">Oude</div><div class="n">Jenever</div><div class="red">BRANDERIJ DE GRACHT</div><div class="v">Gestookt in Amsterdam<br>35 % · 1 liter</div></div>
+    <div class="cap">Mokum · stoneware jenever</div>
+  </div>
+  <div class="bot">
+    <div class="can"><div class="in">
+      <div class="s">Brewed in Portland, Oregon</div>
+      <div class="n">Rain Check</div>
+      <div class="drops">’ ’ ’</div>
+      <div class="v">Hazy pale ale<br>16 fl oz · 5.8%</div>
+    </div></div>
+    <div class="cap">Burnside · beer can</div>
+  </div>
+  <div class="bot">
+    <svg width="96" height="300" viewBox="0 0 96 300"><defs>
+      <linearGradient id="gh" x1="0" x2="1"><stop offset="0" stop-color="#6a0d12"/><stop offset=".3" stop-color="#c0262c"/><stop offset=".4" stop-color="#e0574f"/><stop offset=".6" stop-color="#9e1b20"/><stop offset="1" stop-color="#5a0a0e"/></linearGradient></defs>
+      <path d="M38,0H58V60C58,80 86,92 86,118V286Q86,298 74,298H22Q10,298 10,286V118C10,92 38,80 38,60Z" fill="url(#gh)"/>
+      <path d="M36,0H60V42H36Z" fill="#f3f0e6"/></svg>
+    <div class="lab l-la"><div class="n">Salsa Arroyo</div><div class="s">Habanero<br>&amp; lime</div><div class="hot">MUY PICANTE</div></div>
+    <div class="cap">Arroyo · hot sauce</div>
+  </div>
+</div>
+
+<!-- 4 · POSTERS -->
+<div class="scene wall">
+  <div class="tag">Posters</div>
+  <div>
+    <div class="poster p-ber" lang="de">
+      <div class="yr">1902</div>
+      <div class="k">Ausstellung</div>
+      <div class="t">Die Stadt unter der Stadt</div>
+      <div class="line"></div>
+      <div class="d">Hundert Jahre Bahnhöfe, Fliesen und Schilder.<br>Täglich 10–18 Uhr · Eintritt frei</div>
+    </div>
+    <div class="cap">Untergrund · exhibition</div>
+  </div>
+  <div>
+    <div class="poster p-ams" lang="nl">
+      <div class="k">Vanavond</div>
+      <div class="rule"></div>
+      <div class="t">DE KLEINE ZAAL</div>
+      <div class="rule"></div>
+      <div class="m">muziek, dans<br>en lange tafels</div>
+      <div class="m" style="margin-top:14px;font-size:17px">Iedereen schuift aan.<br>Ook jij.</div>
+      <div class="ft"><span>Zaal open 21.00</span><span>€ 8</span></div>
+    </div>
+    <div class="cap">Mokum · letterpress gig poster</div>
+  </div>
+  <div>
+    <div class="poster p-ldn">
+      <div class="plate"><div class="w">CITY OF LONDON</div><div class="s">POULTRY</div><div class="ec">EC2</div></div>
+      <div class="t">Lettering of the City</div>
+      <div class="d">Street plates, shopfronts and carved names from the Square Mile, with the people who made them.</div>
+      <div class="when"><span>Free · Daily 10–5</span><span>Until 30 March</span></div>
+    </div>
+    <div class="cap">Highbury · exhibition</div>
+  </div>
+  <div>
+    <div class="poster p-par" lang="fr">
+      <div class="k">Poésie · slam · chanson</div>
+      <div class="t">Scène ouverte</div>
+      <div class="q">« Viens avec un poème. Repars avec dix. »</div>
+      <div class="w">Jeudi, 20 h 30</div>
+      <div class="d">Entrée libre ! Inscriptions sur place : premier arrivé, premier servi.</div>
+    </div>
+    <div class="cap">Bûcherie · open-mic flyer</div>
+  </div>
+</div>
+
+<!-- 5 · MENUS AND SIGNS -->
+<div class="scene street">
+  <div class="tag">Menus and signs</div>
+  <div>
+    <div class="truck" lang="es">
+      <div class="n">Tacos El Arroyo</div>
+      <div class="s">Tortillas hechas a mano · abierto tarde</div>
+      <div class="it"><b>Asada</b><i></i>3.00</div>
+      <div class="it"><b>Al pastor</b><i></i>3.25</div>
+      <div class="it"><b>Carnitas</b><i></i>3.00</div>
+      <div class="it"><b>Lengua</b><i></i>3.50</div>
+      <div class="it"><b>Horchata</b><i></i>2.50</div>
+      <div class="ft">Cash or card · Thursday to Sunday</div>
+    </div>
+    <div class="cap">Arroyo · taco truck menu</div>
+  </div>
+  <div>
+    <div class="sign" lang="es">
+      <div class="k">Panadería</div>
+      <div class="n">La Estrella</div>
+      <div class="st"></div>
+      <div class="i">Pan dulce · Conchas · Empanadas</div>
+      <div class="d">DESDE 1952</div>
+    </div>
+    <div class="cap">Presidio · painted shop sign</div>
+  </div>
+  <div>
+    <div class="slate" lang="fr">
+      <div class="n">Le Comptoir</div>
+      <div class="s">DEPUIS TOUJOURS</div>
+      <div class="it"><span>Café crème</span><span>3,20 €</span></div>
+      <div class="it"><span>Croque-monsieur</span><span>9 €</span></div>
+      <div class="it"><span>Œufs mayonnaise</span><span>6,50 €</span></div>
+      <div class="it"><span>Vin du moment</span><span>6 €</span></div>
+      <div class="pd">Le plat du jour ? Demandez !</div>
+    </div>
+    <div class="cap">Bûcherie · café slate</div>
+  </div>
+</div>
+
+<!-- 6 · BOOKS -->
+<div class="scene table">
+  <div class="tag">Books</div>
+  <div style="display:flex;gap:22px;align-items:flex-end">
+    <div>
+      <div class="book bk-pdx">
+        <div class="g">Essays</div>
+        <div class="t">A Field Guide to Rain</div>
+        <div class="rain">’ ’ ’ ’<br>&nbsp;’ ’ ’<br>’ ’ ’ ’</div>
+        <div class="a">M. Harlow</div>
+        <div class="g">Rose City Press</div>
+      </div>
+      <div class="cap">Burnside · paperback</div>
+    </div>
+    <div>
+      <div class="mark2"><div class="v">Rose City Used Books</div><div class="s">Open every day until 11</div></div>
+      <div class="cap">Bookmark</div>
+    </div>
+  </div>
+  <div>
+    <div class="book bk-fr" lang="fr">
+      <div class="k">Recueil</div>
+      <div class="t">Petits poèmes de la nuit</div>
+      <div class="orn">« · »</div>
+      <div class="a">Claire Morel</div>
+      <div class="ed">Éditions du Quai</div>
+    </div>
+    <div class="cap">Bûcherie · poetry chapbook</div>
+  </div>
+  <div>
+    <div class="book bk-nl" lang="nl">
+      <div class="a">Joost de Wit</div>
+      <div class="box"><div class="t">Het IJ bij nacht</div><div class="g">roman</div></div>
+      <div class="u">Uitgeverij Spui</div>
+    </div>
+    <div class="cap">Mokum · novel</div>
+  </div>
+  <div>
+    <div class="spines">
+      <div class="sp U" style="height:300px;background:#f2c200;color:#141414"><div class="t b">Die Stadt</div><div class="p">BLN</div></div>
+      <div class="sp P" style="height:270px;background:#b4532a;color:#efe2c8"><div class="t b">Monsoon Season</div><div class="p">TUS</div></div>
+      <div class="sp L" style="height:316px;background:#f3c533;color:#c3245d"><div class="t b">Sunset Boulevards</div><div class="p">LAX</div></div>
+      <div class="sp B" style="height:290px;background:#2e5e46;color:#efe7d2"><div class="t">Field Guide to Rain</div><div class="p">PDX</div></div>
+      <div class="sp M" style="height:282px;background:#efe6cf;color:#b8202c"><div class="t b">Het IJ bij nacht</div><div class="p">AMS</div></div>
+      <div class="sp F" style="height:262px;background:#22468c;color:#f5f1e6"><div class="t">Petits poèmes</div><div class="p">PAR</div></div>
+      <div class="sp H" style="height:306px;background:#5b2d8e;color:#fff"><div class="t b">Lettering of the City</div><div class="p">LDN</div></div>
+    </div>
+    <div class="cap">All seven on spines</div>
+  </div>
+</div>
+
+<!-- 7 · SMALL THINGS -->
+<div class="scene bar" style="flex-direction:column;align-items:center">
+  <div class="tag">Matchbooks and stamps</div>
+  <div class="matches">
+    <div class="mb U" style="background:#141414;color:#f2c200"><div class="k">Berlin</div><div class="n b">Bar Gleis&shy;dreieck</div><div class="c">Kreuzberg · bis spät</div></div>
+    <div class="mb P" style="background:#b4532a;color:#f7ead0"><div class="k">Tucson</div><div class="n b">Cantina del Sol</div><div class="c">Mesquite grill</div></div>
+    <div class="mb L" style="background:#f3c533;color:#c3245d"><div class="k">Los Angeles</div><div class="n b">The Canyon Room</div><div class="c">Cocktails · 5 till 2</div></div>
+    <div class="mb B" style="background:#2e5e46;color:#efe7d2"><div class="k">Portland</div><div class="n">The Drizzle</div><div class="c">Books, beer, board games</div></div>
+    <div class="mb M" style="background:#efe6cf;color:#191613" lang="nl"><div class="k">Amsterdam</div><div class="n b">Café ’t Hoekje</div><div class="c" style="color:#b8202c">Bruin café sinds 1890</div></div>
+    <div class="mb F" style="background:#22468c;color:#f5f1e6" lang="fr"><div class="k">Paris</div><div class="n">Le Comptoir</div><div class="c">Ouvert tard, fermé jamais</div></div>
+    <div class="mb H" style="background:#fbfaf6;color:#151519"><div class="k" style="color:#b5121b">London</div><div class="n b">The Fields Arms</div><div class="c">Free house · N5</div></div>
+  </div>
+  <div class="stamps">
+    <div class="stp U"><div class="in" style="background:#f2c200;color:#141414"><div class="v b">0,95 €</div><div class="g b">U</div><div class="c">Berlin</div></div></div>
+    <div class="stp P"><div class="in" style="background:#b4532a;color:#f7ead0"><div class="v b">73¢</div><div class="g b">7</div><div class="c">Tucson</div></div></div>
+    <div class="stp L"><div class="in" style="background:#c3245d;color:#f3c533"><div class="v b">73¢</div><div class="g b">L</div><div class="c">Los Angeles</div></div></div>
+    <div class="stp B"><div class="in" style="background:#2e5e46;color:#efe7d2"><div class="v b">73¢</div><div class="g">’’</div><div class="c">Portland</div></div></div>
+    <div class="stp M"><div class="in" style="background:#b8202c;color:#f3ead2"><div class="v b">€ 1,21</div><div class="g b">ĳ</div><div class="c">Amsterdam</div></div></div>
+    <div class="stp F"><div class="in" style="background:#22468c;color:#f5f1e6"><div class="v">1,39 €</div><div class="g">ç</div><div class="c">Paris</div></div></div>
+    <div class="stp H"><div class="in" style="background:#5b2d8e;color:#fff"><div class="v b">£1.70</div><div class="g b">£</div><div class="c">London</div></div></div>
+  </div>
+</div>
+
+<footer>Every word on this page is set in one of the seven families. Rebuild with build.py and reload.</footer>

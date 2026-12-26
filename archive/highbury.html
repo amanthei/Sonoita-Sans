@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><title>Highbury specimen</title>
+<style>
+@font-face{font-family:HB;src:url(fonts/Highbury-Regular.ttf)}
+@font-face{font-family:HBBold;src:url(fonts/Highbury-Bold.ttf)}
+@font-face{font-family:BC;src:url(fonts/Bucherie-Regular.ttf)}
+@font-face{font-family:MK;src:url(fonts/Mokum-Regular.ttf)}
+@font-face{font-family:BU;src:url(fonts/Burnside-Regular.ttf)}
+@font-face{font-family:AR;src:url(fonts/Arroyo-Regular.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+body{margin:0;background:#efeeea;color:#16181d;font-family:HB}
+[contenteditable]{outline:none}
+.panel{margin:44px 48px;padding:56px 60px;border-radius:4px}
+.head{font-size:124px;line-height:1}
+.sub{font-size:40px;margin-top:18px}
+/* the City street plate: white enamel, black letters, a red postcode */
+.city{background:#d9d6cf;display:flex;justify-content:center;padding:70px 60px}
+.plate{background:#fbfbf8;color:#111;padding:26px 64px 30px;border-radius:6px;text-align:center;
+  box-shadow:0 0 0 3px #111 inset,0 0 0 9px #fbfbf8 inset,0 0 0 11px #111 inset,0 4px 14px rgba(0,0,0,.2)}
+.plate .ward{font-size:30px;letter-spacing:.12em}
+.plate .street{font-size:132px;line-height:1;margin:6px 0 2px;letter-spacing:.02em}
+.plate .ec{font-family:HBBold;font-size:46px;color:#b5121b}
+/* Highbury: a borough sign by the Fields */
+.fields{background:#3f5a3a;color:#f3f1e8}
+.fields .head{font-family:HBBold}
+.fields .sub{color:#dbe2cf}
+/* Leytonstone: the Central line, red on white tile */
+.ley{background:#fff;box-shadow:inset 0 0 0 1px #dedbd3;padding:0;overflow:hidden}
+.ley .band{background:#d8261f;height:22px}
+.ley .in{padding:52px 60px 56px}
+.ley .sub{color:#54504a}
+/* mind the gap: the platform edge */
+.gap{background:#2b2b2b;color:#f2f0ea;padding:46px 60px 0;overflow:hidden}
+.gap .head{font-family:HBBold;font-size:110px;letter-spacing:.03em}
+.gap .edge{height:26px;background:#f2c400;margin:40px -60px 0}
+/* at work: a slide */
+.slide{background:#fff;box-shadow:0 1px 0 #d9d6cf,0 10px 30px rgba(0,0,0,.08);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.slide .eyebrow{font-size:26px;color:#6b6860;letter-spacing:.06em}
+.slide .title{font-family:HBBold;font-size:84px;line-height:1.02;margin-top:14px}
+.slide .body{font-size:30px;line-height:1.4;color:#3b3a36;margin-top:22px;max-width:20em}
+.slide .num{font-family:HBBold;font-size:150px;line-height:1}
+.slide .cap{font-size:28px;color:#6b6860}
+section{margin:48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#b5121b}
+.big{font-size:92px;line-height:1.14}.set{font-size:40px;line-height:1.45;max-width:28em}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:20px}
+.seven div{font-size:44px;line-height:1.1}
+.seven small{display:block;font:500 12px/1.4 system-ui;color:#77736a;margin-top:8px}
+</style>
+<div class="city"><div class="plate">
+<div class="ward" contenteditable>CITY OF LONDON</div>
+<div class="street" contenteditable>CHEAPSIDE</div>
+<div class="ec" contenteditable>EC2</div></div></div>
+<div class="panel fields"><div class="head" contenteditable>Highbury Fields</div>
+<div class="sub" contenteditable>N5 · the first London front door</div></div>
+<div class="panel ley"><div class="band"></div><div class="in">
+<div class="head" contenteditable>Leytonstone</div>
+<div class="sub" contenteditable>E11 · Central line · Hitchcock’s birthplace · home since 2018</div></div></div>
+<div class="panel gap"><div class="head" contenteditable>MIND THE GAP</div><div class="edge"></div></div>
+<div class="panel slide"><div>
+<div class="eyebrow" contenteditable>Q3 REVIEW · DESIGN</div>
+<div class="title" contenteditable>Fewer screens, clearer choices</div>
+<div class="body" contenteditable>We cut the sign-up flow from nine steps to four. Completion rose and support tickets fell.</div></div>
+<div><div class="num" contenteditable>+18%</div><div class="cap" contenteditable>completion, £4.2m in new deposits</div></div></div>
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789<br>£ € $ ¢ % @ # &amp; × ÷ ± © ® ™</div></section>
+<section><h2>Bold</h2><div class="big" style="font-family:HBBold" contenteditable>Threadneedle Street, EC2</div></section>
+<section><h2>Berlin, Tucson, Los Angeles, Portland, Amsterdam, Paris, London</h2>
+<div class="seven">
+<div style="font-family:UG" contenteditable>Bahnhof<small>Untergrund. Upright pen, cut ends</small></div>
+<div style="font-family:PR" contenteditable>Barrio<small>Presidio. Tilted pen, brush flares</small></div>
+<div style="font-family:AR" contenteditable>Boulevard<small>Arroyo. Casual lean, round ends</small></div>
+<div style="font-family:BU" contenteditable>Bookshop<small>Burnside. Broad nib, set by hand</small></div>
+<div style="font-family:MK" contenteditable>Gezellig<small>Mokum. Book-type wedges, inked and set close</small></div>
+<div style="font-family:BC" lang="fr" contenteditable>Bûcherie<small lang="en">Bûcherie. Street plaque letters, accents by hand</small></div>
+<div contenteditable>Borough<small>Highbury. Johnston’s calm, Albertus’s flare, cut dots</small></div>
+</div></section>
+<section><h2>Running text</h2><div class="set" contenteditable>More than ten years now. Highbury first, then Leytonstone since 2018. Our children were born Londoners, and the city still finds something new to show us on the walk to the Tube.</div></section>
+</html>

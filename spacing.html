@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Sonoita spacing</title>
+<script src="spacing/data.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141416;color:#ecebe7;font:14px/1.4 system-ui,-apple-system,sans-serif;display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+header{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #26262b;flex-wrap:wrap}
+header h1{font:600 15px system-ui;margin:0 10px 0 0}
+.tb{background:#222226;border:1px solid #303035;border-radius:7px;padding:5px 12px;font-size:13px}
+.tb.on{background:#ecebe7;color:#141416;border-color:#ecebe7}
+.seg{display:flex;gap:4px}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #303035;cursor:pointer}
+.sw.on{border-color:#ecebe7}
+.grow{flex:1}
+label.sz{display:flex;align-items:center;gap:6px;font-size:12px;color:#9a988f}
+aside{overflow:auto;padding:14px 14px 40px;border-right:1px solid #26262b}
+aside h2{font:600 11px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#8d8a82;margin:18px 0 8px}
+.slider{margin:0 0 12px}
+.slider .row{display:flex;justify-content:space-between;font-size:13px}
+.slider .row b{font-weight:600;font-variant-numeric:tabular-nums}
+.slider input{width:100%}
+.slider small{display:block;color:#8d8a82;font-size:11.5px;line-height:1.35}
+.grid{display:flex;flex-wrap:wrap;gap:4px}
+.g{width:34px;height:38px;border-radius:6px;background:#222226;border:1px solid #303035;font-size:22px;line-height:34px;text-align:center;position:relative;padding:0}
+.g.on{background:#ecebe7;color:#141416;border-color:#ecebe7}
+.g.adj::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#e9b44c}
+main{overflow:auto;background:var(--bg);color:var(--fg);transition:background .2s}
+.sel{display:flex;align-items:center;gap:28px;padding:22px 32px 6px}
+.sel .big{font-size:120px;line-height:1;min-width:110px;text-align:center}
+.side{font:13px system-ui;opacity:.85}
+.side .v{font:600 34px system-ui;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.side .v button{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:transparent;font-size:16px;line-height:1;opacity:.7}
+.side small{display:block;opacity:.7;margin-top:2px}
+.keys{font:12px system-ui;opacity:.55;margin-left:auto;max-width:210px;line-height:1.5}
+.sample{padding:0 32px;white-space:pre-wrap}
+.sample .ln{margin:6px 0}
+.sample .bf{opacity:.38}
+.blk{padding:6px 32px}
+.blk h3{font:600 11px system-ui;letter-spacing:.09em;text-transform:uppercase;opacity:.55;margin:22px 0 6px}
+textarea{width:100%;min-height:70px;background:rgba(127,127,127,.12);color:inherit;border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:10px;font:14px/1.5 system-ui}
+.para{white-space:pre-wrap;line-height:1.45;margin-top:10px}
+.foot{font-size:11.5px;color:#8d8a82;margin-top:10px;line-height:1.45}
+code{font:11.5px ui-monospace,monospace;color:#cfccc4}
+</style>
+
+<header>
+  <h1>Sonoita spacing</h1>
+  <div class="seg" id="styles"></div>
+  <div class="seg" id="bgs"></div>
+  <button class="tb" id="before">Before</button>
+  <label class="sz">Size <input type="range" id="size" min="40" max="180" value="96"></label>
+  <span class="grow"></span>
+  <button class="tb" id="resetLetter">Reset letter</button>
+  <button class="tb" id="resetAll">Reset all</button>
+  <button class="tb" id="copy">Copy</button>
+  <button class="tb on" id="save">Save spacing.json</button>
+</header>
+
+<aside>
+  <h2>Whole font</h2>
+  <div id="sliders"></div>
+  <button class="tb" id="defaults">Back to the fitted values</button>
+  <div id="groups"></div>
+  <div class="foot">After saving, run<br><code>.venv/bin/python make_spacing.py ~/Downloads/spacing.json</code><br>to build it into the fonts.</div>
+</aside>
+
+<main>
+  <div class="sel">
+    <div class="big" id="bigGlyph"></div>
+    <div class="side" id="sideL"></div>
+    <div class="side" id="sideR"></div>
+    <div class="keys">A S move the left side, K L the right, Shift for 5. ← → pick the next letter. 0 resets it.</div>
+  </div>
+  <div class="sample" id="controls"></div>
+  <div class="blk"><h3>In words</h3><div class="sample" id="words" style="padding:0"></div></div>
+  <div class="blk"><h3>Every letter</h3><div class="sample" id="every" style="padding:0"></div></div>
+  <div class="blk"><h3>Running text</h3>
+    <textarea id="text">Sonoita sits high in the grasslands southeast of Tucson. The monsoon arrives in the afternoon, and after rain the road smells of creosote.
+Panadería La Estrella · Raspados de mango y tamarindo · ¿Qué tal? «Sí» · Calle Meyer, 1775
+THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG · Pack my box with five dozen liquor jugs.</textarea>
+    <div class="para" id="para"></div>
+  </div>
+  <div style="height:60px"></div>
+</main>
+
+<script>
+const D = window.SPACING;
+const UPM = 1000;
+const STYLES = Object.keys(D.styles);
+const BGS = [["#f3ecdc", "#1f1b17"], ["#ffffff", "#16181d"], ["#e8d6b8", "#2b1d14"], ["#c8803f", "#f7ecd8"], ["#284034", "#efe6cf"], ["#16171c", "#f1ede3"]];
+const STORE = "sonoita-spacing-v1";
+const WORDS = ("the quick brown fox jumps over lazy dog adobe desert monsoon creosote saguaro ocotillo mesquite palo verde javelina quail canyon " +
+  "mountain river wash arroyo sunset morning evening window garden kitchen market bakery coffee bread flowers letters typeface spacing rhythm " +
+  "minimum illumination million hamburger hamburgefonstiv jazz quiz quartz squeeze wax next taxi mixture boxing zebra puzzle kayak knock " +
+  "awkward wave vivid every yearly yellow gypsy rhythm judge jojoba hijinks fjord buffalo office affix offset typography alphabet onion " +
+  "nylon lollipop pepper bubble ribbon dribble effort giggle shiny ugly pygmy " +
+  "panadería raspados tamarindo mercado calle barrio viejo sonrisa lluvia chubasco frijoles queso cerveza tortilla harina mañana niño año " +
+  "señor corazón canción jardín árbol pájaro también sábado domingo miércoles guitarra música fiesta abuela cielo nube agua fuego " +
+  "Sonoita Tucsón Catalina Sabino Rincón Arizona Sonora Meyer Estrella Mission Xavier Bac Presidio Santa Cruz Patagonia Elgin " +
+  "Oaxaca Quetzal Zacatecas Yuma Kino Juárez Vaquero Williams Grant").split(" ");
+const NUMS = ["1775", "2026", "85719", "4th", "12:45", "1/2", "3.14", "0.75", "10–4", "1960s", "$29", "50%", "№ 7", "1º 2ª", "6:30 pm", "1,000"];
+const PUNCT = ["Hola, amigo.", "¿Qué tal?", "¡Ay!", "«Sí»", "“Yes,” she said.", "it’s", "rock-and-roll", "10–4", "(Tucson)", "[note]", "{x}", "A & B", "@home",
+  "$12", "50%", "#7", "a/b", "1 + 1 = 2", "3 × 4", "8 ÷ 2", "± 5", "x < y > z", "*", "Wait…", "Me — you", "© 2026", "Sonoita™", "®", "£5", "€5", "¢", "°F", "it's", "\"quoted\"", "§ 3", "¶", "†", "‘single’", "‹ ›", "_", "|", "~", "^", "`", "·", ";", ":", "!", "?"];
+
+let style = STYLES[0], bg = 0, before = false, sel = "n";
+
+function G(s = style) { return D.styles[s].glyphs; }
+function fresh() {
+  const e = {};
+  for (const [s, v] of Object.entries(D.styles)) {
+    e[s] = { params: { ...v.params }, adjust: {} };
+    for (const [n, g] of Object.entries(v.glyphs)) if (g.adj && (g.adj[0] || g.adj[1])) e[s].adjust[n] = [...g.adj];
+  }
+  return e;
+}
+function basis() { return JSON.stringify(fresh()); }
+let E = fresh();
+try { const st = JSON.parse(localStorage.getItem(STORE)); if (st && st.basis === basis()) E = st.edits; } catch (e) {}
+function store() { localStorage.setItem(STORE, JSON.stringify({ basis: basis(), edits: E })); }
+
+const byChar = {};
+for (const s of STYLES) { byChar[s] = {}; for (const [n, g] of Object.entries(G(s))) byChar[s][g.c] = n; }
+
+// ------------------------------------------------------------ spacing maths (same as sonoita/spacing.py)
+function autoSide(depths, zh, uc, p) {
+  if (!depths || !depths.length) return p.ref;
+  const cap = p.cap * zh;
+  let sum = 0;
+  for (const d of depths) sum += d === null ? cap : Math.min(d, cap);
+  return p.ref * (1 + (uc ? p.caps : 0)) - p.k * sum / depths.length;
+}
+function shapeSides(n) {
+  const g = G()[n], p = E[style].params;
+  const k = p.ref / (D.ref0 || 65);  // fixed-spaced characters follow the stem space
+  return g.mode === "auto" ? [autoSide(g.L, g.zh, g.uc, p), autoSide(g.R, g.zh, g.uc, p)] : [g.classL * k, g.classR * k];
+}
+function sides(n) {
+  const b = shapeSides(n), a = E[style].adjust[n] || [0, 0];
+  return [Math.round(b[0] + a[0]), Math.round(b[1] + a[1])];
+}
+function delta(n) {
+  const g = G()[n];
+  if (!g) return [0, 0];
+  if (g.mode === "inherit") return delta(g.base);
+  const s = sides(n);  // the font was built with g.side, so move by the difference
+  return [s[0] - g.side[0], s[1] - g.side[1]];
+}
+
+// ------------------------------------------------------------ setting text
+function setText(el, text) {
+  el.textContent = "";
+  const frag = document.createDocumentFragment();
+  const map = byChar[style];
+  for (const ch of text) {
+    const n = map[ch];
+    if (!n) { frag.appendChild(document.createTextNode(ch)); continue; }
+    const [l, r] = delta(n);
+    const sp = document.createElement("span");
+    sp.textContent = ch;
+    if (l) sp.style.marginLeft = (l / UPM) + "em";
+    if (r) sp.style.marginRight = (r / UPM) + "em";
+    frag.appendChild(sp);
+  }
+  el.appendChild(frag);
+}
+function lines(el, arr, size) {
+  el.textContent = "";
+  for (const t of arr) {
+    const d = document.createElement("div");
+    d.className = "ln"; d.style.fontSize = size + "px"; d.style.fontFamily = fam();
+    setText(d, t); el.appendChild(d);
+    if (before) {
+      const b = document.createElement("div");
+      b.className = "ln bf"; b.style.fontSize = size + "px"; b.style.fontFamily = fam(true);
+      b.textContent = t; el.appendChild(b);
+    }
+  }
+}
+function fam(b = false) { return (b ? "B_" : "S_") + style; }
+
+// ------------------------------------------------------------ groups
+function groupOf(n) {
+  const g = G()[n];
+  if (g.mode === "inherit") return null;
+  if (n.includes(".")) return "Superiors";
+  if (g.mode === "auto") {
+    if (/\d/.test(g.c)) return "Figures";
+    return g.uc ? "Capitals" : "Lowercase";
+  }
+  return "Punctuation and symbols";
+}
+function groups() {
+  const out = { Lowercase: [], Capitals: [], Figures: [], "Punctuation and symbols": [], Superiors: [] };
+  for (const n of Object.keys(G())) { const k = groupOf(n); if (k) out[k].push(n); }
+  for (const k in out) out[k].sort((a, b) => G()[a].c.codePointAt(0) - G()[b].c.codePointAt(0));
+  return out;
+}
+function flat() { return Object.values(groups()).flat(); }
+
+// ------------------------------------------------------------ samples
+function controlStrings(n) {
+  const c = G()[n].c, k = groupOf(n);
+  if (k === "Lowercase") return [`nnn${c}nnn  ooo${c}ooo`, `n${c}n${c}n${c}n  o${c}o${c}o${c}o`];
+  if (k === "Capitals") return [`HHH${c}HHH  OOO${c}OOO`, `H${c}H${c}H${c}H  O${c}O${c}O${c}O`];
+  if (k === "Figures") return [`000${c}000  111${c}111`, `H${c}H${c}H  0${c}0${c}0`];
+  return [`nn${c}nn  oo${c}oo`, `HH${c}HH  OO${c}OO`];
+}
+function wordsFor(n) {
+  const c = G()[n].c, k = groupOf(n);
+  let w = [];
+  if (k === "Lowercase") w = WORDS.filter(x => x.includes(c));
+  else if (k === "Capitals") {
+    const lc = c.toLowerCase();
+    w = WORDS.filter(x => x[0] && x[0].toLowerCase() === lc).map(x => x[0].toUpperCase() + x.slice(1));
+    w = w.concat(WORDS.filter(x => x.includes(lc)).slice(0, 4).map(x => x.toUpperCase()));
+  } else if (k === "Figures") w = NUMS.filter(x => x.includes(c));
+  else w = PUNCT.filter(x => x.includes(c));
+  w = [...new Set(w)].slice(0, 10);
+  if (!w.length) w = [`n${c}n`, `H${c}H`];
+  const out = [];
+  for (let i = 0; i < w.length; i += 5) out.push(w.slice(i, i + 5).join("  "));
+  return out;
+}
+function every() {
+  const gr = groups(), ch = ns => ns.map(n => G()[n].c);
+  const lc = ch(gr.Lowercase), uc = ch(gr.Capitals), fg = ch(gr.Figures);
+  return ["n" + lc.join("n") + "n", "o" + lc.join("o") + "o", "H" + uc.join("H") + "H", "O" + uc.join("O") + "O", "0" + fg.join("0") + "0  H" + fg.join("H") + "H"];
+}
+
+// ------------------------------------------------------------ ui
+const $ = id => document.getElementById(id);
+const SL = [
+  ["ref", "Stem space", 40, 95, 0.5, v => v.toFixed(1), "Space beside a straight stem, like the sides of n and H."],
+  ["k", "Round and open sides", 0, 1.6, 0.02, v => v.toFixed(2), "How much less space o, c, A and T get for the light already in their sides."],
+  ["cap", "Depth limit", 0.02, 0.3, 0.01, v => Math.round(v * 100) + "%", "How deep into an open side the light still counts. Lower keeps T, L and r from closing up."],
+  ["caps", "Capitals and figures", -0.1, 0.35, 0.01, v => (v >= 0 ? "+" : "") + Math.round(v * 100) + "%", "Extra space for capitals and figures over the lowercase."],
+];
+function buildSliders() {
+  const box = $("sliders"); box.textContent = "";
+  for (const [key, label, min, max, step, fmt, help] of SL) {
+    const d = document.createElement("div"); d.className = "slider";
+    const v = E[style].params[key];
+    d.innerHTML = `<div class="row"><span>${label}</span><b>${fmt(v)}</b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${v}"><small>${help}</small>`;
+    const inp = d.querySelector("input"), out = d.querySelector("b");
+    inp.addEventListener("input", () => { E[style].params[key] = parseFloat(inp.value); out.textContent = fmt(E[style].params[key]); store(); draw(); });
+    box.appendChild(d);
+  }
+}
+function buildGrid() {
+  const box = $("groups"); box.textContent = "";
+  for (const [k, ns] of Object.entries(groups())) {
+    if (!ns.length) continue;
+    const h = document.createElement("h2"); h.textContent = k; box.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "grid";
+    for (const n of ns) {
+      const b = document.createElement("button"); b.className = "g"; b.dataset.n = n;
+      b.textContent = G()[n].c; b.style.fontFamily = fam(); b.title = n;
+      b.addEventListener("click", () => { sel = n; draw(); });
+      grid.appendChild(b);
+    }
+    box.appendChild(grid);
+  }
+}
+function sideBox(el, i) {
+  const g = G()[sel], s = sides(sel), b = shapeSides(sel), a = (E[style].adjust[sel] || [0, 0])[i];
+  const origin = g.mode === "auto" ? `from its shape ${Math.round(b[i])}` : `fixed ${Math.round(b[i])}`;
+  el.innerHTML = `${i ? "Right" : "Left"}<div class="v"><button data-d="-1">−</button><span>${s[i]}</span><button data-d="1">+</button></div><small>${origin}${a ? `, ${a > 0 ? "+" : ""}${a} by hand` : ""}</small>`;
+  el.querySelectorAll("button").forEach(btn => btn.addEventListener("click", ev => nudge(i, parseInt(btn.dataset.d) * (ev.shiftKey ? 5 : 1))));
+}
+function nudge(i, d) {
+  const adj = E[style].adjust;
+  const a = adj[sel] ? [...adj[sel]] : [0, 0];
+  a[i] += d;
+  if (a[0] || a[1]) adj[sel] = a; else delete adj[sel];
+  store(); draw();
+}
+function draw() {
+  const size = parseInt($("size").value);
+  document.documentElement.style.setProperty("--bg", BGS[bg][0]);
+  document.documentElement.style.setProperty("--fg", BGS[bg][1]);
+  $("bigGlyph").textContent = G()[sel].c; $("bigGlyph").style.fontFamily = fam();
+  sideBox($("sideL"), 0); sideBox($("sideR"), 1);
+  lines($("controls"), controlStrings(sel), size);
+  lines($("words"), wordsFor(sel), Math.round(size * 0.55));
+  lines($("every"), every(), Math.round(size * 0.36));
+  lines($("para"), $("text").value.split("\n"), 26);
+  document.querySelectorAll(".g").forEach(b => {
+    b.classList.toggle("on", b.dataset.n === sel);
+    b.classList.toggle("adj", !!E[style].adjust[b.dataset.n]);
+    b.style.fontFamily = fam();
+  });
+  document.querySelectorAll("#styles .tb").forEach(b => b.classList.toggle("on", b.textContent === style));
+  document.querySelectorAll(".sw").forEach((b, i) => b.classList.toggle("on", i === bg));
+  $("before").classList.toggle("on", before);
+}
+function exportJSON() {
+  const out = {};
+  for (const s of STYLES) {
+    const adjust = {};
+    for (const [n, a] of Object.entries(E[s].adjust)) if (a[0] || a[1]) adjust[n] = a;
+    out[s] = { params: E[s].params, adjust };
+  }
+  return JSON.stringify(out, null, 1);
+}
+
+// fonts
+const css = STYLES.map(s => `@font-face{font-family:S_${s};src:url(${D.styles[s].font})}@font-face{font-family:B_${s};src:url(${D.styles[s].before})}`).join("");
+document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
+
+for (const s of STYLES) {
+  const b = document.createElement("button"); b.className = "tb"; b.textContent = s;
+  b.addEventListener("click", () => { style = s; if (!G()[sel]) sel = "n"; buildSliders(); buildGrid(); draw(); });
+  $("styles").appendChild(b);
+}
+BGS.forEach(([b, f], i) => {
+  const d = document.createElement("div"); d.className = "sw"; d.style.background = b;
+  d.addEventListener("click", () => { bg = i; draw(); }); $("bgs").appendChild(d);
+});
+$("before").addEventListener("click", () => { before = !before; draw(); });
+$("size").addEventListener("input", draw);
+$("text").addEventListener("input", draw);
+$("resetLetter").addEventListener("click", () => { delete E[style].adjust[sel]; store(); draw(); });
+$("resetAll").addEventListener("click", () => { E = fresh(); store(); buildSliders(); draw(); });
+$("defaults").addEventListener("click", () => { E[style].params = { ...D.styles[style].defaults }; store(); buildSliders(); draw(); });
+$("copy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(exportJSON()));
+$("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([exportJSON()], { type: "application/json" }));
+  a.download = "spacing.json"; a.click();
+});
+document.addEventListener("keydown", ev => {
+  if (ev.target.closest && ev.target.closest("textarea, input")) return;
+  const step = ev.shiftKey ? 5 : 1, k = ev.key.toLowerCase();
+  if (k === "a") nudge(0, -step);
+  else if (k === "s") nudge(0, step);
+  else if (k === "k") nudge(1, -step);
+  else if (k === "l") nudge(1, step);
+  else if (k === "0") { delete E[style].adjust[sel]; store(); draw(); }
+  else if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+    const f = flat(), i = f.indexOf(sel);
+    sel = f[(i + (ev.key === "ArrowRight" ? 1 : -1) + f.length) % f.length]; draw();
+    ev.preventDefault();
+  }
+});
+const q = new URLSearchParams(location.search);
+if (q.get("g") && G()[q.get("g")]) sel = q.get("g");
+if (q.has("before")) before = true;
+if (q.get("style") && D.styles[q.get("style")]) style = q.get("style");
+buildSliders(); buildGrid();
+document.fonts.ready.then(draw); draw();
+</script>
+</html>

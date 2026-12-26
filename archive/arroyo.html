@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Arroyo specimen</title>
+<style>
+@font-face{font-family:AR;src:url(fonts/Arroyo-Regular.ttf)}
+@font-face{font-family:ARBold;src:url(fonts/Arroyo-Bold.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+body{margin:0;background:#f1ebe0;color:#1d1a17;font-family:AR}
+[contenteditable]{outline:none}
+.panel{margin:48px;padding:52px 56px;border-radius:4px}
+/* lonchera: enamel truck side, sign painter's red with an offset shadow */
+.truck{background:#fbfaf6;box-shadow:inset 0 0 0 1px #e4e0d6}
+.truck .head{font-family:ARBold;font-size:128px;line-height:1;color:#c8202a;text-shadow:5px 5px 0 #1e2a5a}
+.menu{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 56px;margin-top:26px;font-size:44px;color:#1e2a5a}
+.menu span:nth-child(even){font-family:ARBold;color:#c8202a}
+/* Fairfax at night: deli neon */
+.neon{background:#16130f;color:#ffd9d2}
+.neon .head{font-size:120px;line-height:1;text-shadow:0 0 4px #ff6a55,0 0 18px #ff3b2f,0 0 42px #c41d12}
+.neon .sub{font-size:44px;margin-top:18px;color:#f6efe2;text-shadow:0 0 3px #fff3,0 0 14px #ffb34766}
+/* Pasadena: Craftsman stain and cream */
+.craft{background:#545b45;color:#efe6cf}
+.craft .head{font-family:ARBold;font-size:112px;line-height:1;letter-spacing:.01em}
+.craft .sub{font-size:40px;margin-top:16px;color:#d7c79b}
+/* Silver Lake: stucco in late sun */
+.stucco{background:#e9b49a;color:#2c2320}
+.stucco .head{font-family:ARBold;font-size:112px;line-height:1}
+.stucco .sub{font-size:40px;margin-top:16px}
+section{margin:48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c8202a}
+.big{font-size:92px;line-height:1.12}.set{font-size:40px;line-height:1.3;max-width:29em}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.trio div{font-size:72px;line-height:1.1}
+.trio small{display:block;font:500 13px/1.4 system-ui;color:#7d7264;margin-top:8px}
+</style>
+<div class="panel truck"><div class="head" contenteditable>Tacos al Pastor</div>
+<div class="menu" contenteditable><span>Asada</span><span>$2.50</span><span>Mulitas</span><span>$4.75</span><span>Horchata</span><span>$3.00</span></div></div>
+<div class="panel neon"><div class="head" contenteditable>Canter's Deli</div>
+<div class="sub" contenteditable>Fairfax Avenue · Open 24 Hours</div></div>
+<div class="panel craft"><div class="head" contenteditable>Colorado Blvd</div>
+<div class="sub" contenteditable>Pasadena · The Arroyo Seco</div></div>
+<div class="panel stucco"><div class="head" contenteditable>Sunset Junction</div>
+<div class="sub" contenteditable>Silver Lake · Echo Park · Los Feliz</div></div>
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 $ &amp; @ ¡¿ ÁÉÍÓÚÑ áéíóúñ</div></section>
+<section><h2>Bold</h2><div class="big" style="font-family:ARBold" contenteditable>Mariscos · Raspados · Elote</div></section>
+<section><h2>Berlin, Tucson, Los Angeles</h2>
+<div class="trio">
+<div style="font-family:UG" contenteditable>Bahnhof<small>Untergrund. Upright pen, cut ends</small></div>
+<div style="font-family:PR" contenteditable>Barrio<small>Presidio. Tilted pen, brush flares, wide rounds</small></div>
+<div contenteditable>Boulevard<small>Arroyo. Casual lean, round pen ends, high Craftsman waists, single-storey a</small></div>
+</div></section>
+<section><h2>Running text</h2><div class="set" contenteditable>El Pueblo de los Ángeles was founded in 1781, six years after the presidio in Tucson. The Arroyo Seco Parkway opened in 1940 and ran from Pasadena down to downtown. Order at the window, pay in cash, eat standing up.</div></section>
+</html>

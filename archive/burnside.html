@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Burnside specimen</title>
+<style>
+@font-face{font-family:BU;src:url(fonts/Burnside-Regular.ttf)}
+@font-face{font-family:BUBold;src:url(fonts/Burnside-Bold.ttf)}
+@font-face{font-family:AR;src:url(fonts/Arroyo-Regular.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+body{margin:0;background:#ecebe4;color:#1b1c1a;font-family:BU}
+[contenteditable]{outline:none}
+.panel{margin:48px;padding:52px 56px;border-radius:3px}
+/* Reed: ink on laid paper, with a red rubric */
+.reed{background:#f7f1e1;color:#1a1714;box-shadow:inset 0 0 80px #e7dcc0}
+.reed .head{font-size:124px;line-height:1}
+.reed .head b{font-weight:normal;color:#a3261c}
+.reed .sub{font-size:42px;margin-top:18px;color:#4a4236}
+/* Powell's: cloth binding and gilt */
+.cloth{background:#24392f;color:#d9b866}
+.cloth .head{font-family:BUBold;font-size:112px;line-height:1}
+.cloth .sub{font-size:40px;margin-top:18px;color:#e9dcb4}
+/* Downtown: rain on the bridge */
+.rain{background:linear-gradient(#5d6a6f,#3e484c);color:#eef1ef}
+.rain .head{font-family:BUBold;font-size:112px;line-height:1}
+.rain .sub{font-size:40px;margin-top:18px;color:#c7d3d2}
+/* a photocopied zine page */
+.zine{background:#fbfbf8;color:#111;transform:rotate(-1.2deg);margin:64px 72px;
+  box-shadow:0 2px 0 #ddd,4px 6px 0 #e6e6e2;filter:contrast(1.15)}
+.zine .head{font-family:BUBold;font-size:96px;line-height:1}
+.zine .sub{font-size:36px;margin-top:14px}
+section{margin:48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#a3261c}
+.big{font-size:92px;line-height:1.12}.set{font-size:40px;line-height:1.35;max-width:29em}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.four div{font-size:64px;line-height:1.1}
+.four small{display:block;font:500 13px/1.4 system-ui;color:#76746b;margin-top:8px}
+</style>
+<div class="panel reed"><div class="head" contenteditable><b>R</b>eed College</div>
+<div class="sub" contenteditable>Southeast Woodstock Boulevard · the broad-edged pen</div></div>
+<div class="panel cloth"><div class="head" contenteditable>Powell's City of Books</div>
+<div class="sub" contenteditable>Blue Room · Gold Room · Rose Room · Pearl Room</div></div>
+<div class="panel rain"><div class="head" contenteditable>Burnside Bridge</div>
+<div class="sub" contenteditable>Old Town · Pioneer Courthouse Square · Downtown</div></div>
+<div class="panel zine"><div class="head" contenteditable>issue no. 3</div>
+<div class="sub" contenteditable>rain, bikes, used paperbacks &amp; a very good coffee</div></div>
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ? ! @ $ ¡¿ ñ é</div></section>
+<section><h2>Bold</h2><div class="big" style="font-family:BUBold" contenteditable>Hawthorne · Division · Alberta</div></section>
+<section><h2>Berlin, Tucson, Los Angeles, Portland</h2>
+<div class="four">
+<div style="font-family:UG" contenteditable>Bahnhof<small>Untergrund. Upright pen, cut ends</small></div>
+<div style="font-family:PR" contenteditable>Barrio<small>Presidio. Tilted pen, brush flares, wide rounds</small></div>
+<div style="font-family:AR" contenteditable>Boulevard<small>Arroyo. Casual lean, round ends, Craftsman waists</small></div>
+<div contenteditable>Bookshop<small>Burnside. Broad nib at 35°, italic branching, set by hand</small></div>
+</div></section>
+<section><h2>Running text</h2><div class="set" contenteditable>Reed College taught calligraphy for decades, and Steve Jobs said the class he sat in on there shaped the typefaces of the first Macintosh. Rain all week. Coffee, a used paperback, and the No. 15 bus up Belmont.</div></section>
+</html>

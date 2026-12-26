@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Presidio specimen</title>
+<style>
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:PRBold;src:url(fonts/Presidio-Bold.ttf)}
+@font-face{font-family:UG;src:url(fonts/Untergrund-Regular.ttf)}
+body{margin:0;background:#ede1cb;color:#2b1d14;font-family:PR}
+/* rótulos: lettering painted straight onto plastered adobe */
+.wall{margin:48px;padding:56px 56px 48px;background:#e8d6b8;border-radius:3px;
+  box-shadow:inset 0 -40px 60px -40px #c9ae86}
+.wall.cal{background:#f4efe4;box-shadow:inset 0 -40px 60px -40px #d9cdb6}
+.wall.ocre{background:#c8803f;color:#f7ecd8;box-shadow:inset 0 -40px 60px -40px #a8642c}
+.paint{font-family:PRBold;font-size:132px;line-height:1;color:#9c3b22}
+.cal .paint{color:#284034}
+.ocre .paint{color:#f7ecd8}
+.under{font-size:44px;margin-top:14px;letter-spacing:.02em}
+section{margin:48px}
+h2{font:600 14px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#9c3b22}
+[contenteditable]{outline:none}
+.big{font-size:96px;line-height:1.1}.mid{font-size:56px;line-height:1.2}.set{font-size:40px;line-height:1.3;max-width:28em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.pair div{font-size:84px;line-height:1.1}
+.pair small{display:block;font:500 13px/1.4 system-ui;color:#7a6650;margin-top:8px}
+</style>
+<div class="wall"><div class="paint" contenteditable>Panadería La Estrella</div>
+<div class="under" contenteditable>Pan dulce · Conchas · Coyotas</div></div>
+<div class="wall cal"><div class="paint" contenteditable>Barrio Viejo</div>
+<div class="under" contenteditable>Calle Meyer · El Tiradito</div></div>
+<div class="wall ocre"><div class="paint" contenteditable>¡Raspados!</div>
+<div class="under" contenteditable>Mango · Tamarindo · Leche quemada</div></div>
+<section><h2>Regular, type anywhere to edit</h2>
+<div class="big" contenteditable>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 ÁÉÍÓÚÑ áéíóúñ<br>¡Hola! ¿Qué tal? «Sí» 1º 2ª &amp;@$</div></section>
+<section><h2>Bold</h2><div class="big" style="font-family:PRBold;font-size:80px" contenteditable>Mission San Xavier del Bac · 1797</div></section>
+<section><h2>Berlin and Tucson, same skeleton</h2>
+<div class="pair">
+<div style="font-family:UG" contenteditable>Rathaus 1902<small>Untergrund. Upright pen, plain terminals, Berlin 7</small></div>
+<div contenteditable>Rathaus 1775<small>Presidio. Tilted pen, brush flares, wider rounds, crossed 7</small></div>
+</div></section>
+<section><h2>Running text</h2><div class="set" contenteditable>El Presidio San Agustín del Tucsón se fundó en 1775 junto al río Santa Cruz. The walls were adobe, the signs were painted by hand, and the Spanish never left the street names.</div></section>
+</html>

@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from build import build
-from untergrund.geom import Params
+from sonoita.geom import Params
 
 VARIANTS = {
     "Clean": dict(wobble=2, bow=0, wjit=0.01, soft=3, cond=1.0),

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Mokum and Presidio</title>
+<style>
+@font-face{font-family:MK;src:url(fonts/Mokum-Regular.ttf)}
+@font-face{font-family:MKB;src:url(fonts/Mokum-Bold.ttf)}
+@font-face{font-family:PR;src:url(fonts/Presidio-Regular.ttf)}
+@font-face{font-family:PRB;src:url(fonts/Presidio-Bold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4da;color:#1f1b17}
+[contenteditable]{outline:none}
+.mk{--r:MK;--b:MKB}.pr{--r:PR;--b:PRB}
+.r{font-family:var(--r)}.b{font-family:var(--b)}
+
+.top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:14px 24px;
+  background:rgba(233,228,218,.94);backdrop-filter:blur(6px);border-bottom:1px solid #d6cfc1}
+.top div{font-size:30px;line-height:1}
+.top input{grid-column:1/3;font:16px system-ui;padding:9px 12px;border:1px solid #cfc7b7;border-radius:6px;background:#fbf9f4;color:#333}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 24px;margin:24px 0}
+.card{font-family:var(--r);border-radius:4px;padding:48px 44px;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.fit{white-space:nowrap}
+.gap{height:40px}
+.interlude{text-align:center;padding:40px 24px 8px;font-size:28px;color:#6d665b;font-family:MK}
+.interlude span{font-family:PR}
+
+/* ---------- at home ---------- */
+/* Mokum: a letterpress poster, black and a second run of red */
+.mk.poster{background:#f6efe0;color:#151311;text-align:center;box-shadow:inset 0 0 0 1px #e0d6c2,inset 0 0 80px rgba(120,90,40,.10)}
+.mk.poster .h{font-family:MKB;font-size:10vw;line-height:.95;text-shadow:0 0 1px rgba(21,19,17,.5)}
+.mk.poster .rule{height:9px;background:#c23b2a;width:70%;margin:22px auto 18px}
+.mk.poster .s{font-family:MKB;color:#c23b2a;font-size:2.6vw}
+/* Presidio: lettering painted on plastered adobe */
+.pr.poster{background:#e8d6b8;text-align:center;box-shadow:inset 0 -60px 80px -50px #c9ae86}
+.pr.poster .h{font-family:PRB;font-size:10vw;line-height:.95;color:#9c3b22}
+.pr.poster .rule{height:9px;background:#284034;width:70%;margin:22px auto 18px;border-radius:5px}
+.pr.poster .s{font-family:PRB;color:#284034;font-size:2.6vw}
+
+/* Mokum: a brown cafe by candlelight */
+.mk.home2{background:#2f2119;color:#f0c98a}
+.mk.home2 .h{font-size:5vw;text-shadow:0 0 18px rgba(240,170,80,.25)}
+.mk.home2 .s{color:#d9b98c;font-size:1.9vw;margin-top:14px}
+/* Presidio: a raspado stand in ochre */
+.pr.home2{background:#c8803f;color:#f7ecd8;box-shadow:inset 0 -60px 80px -50px #a8642c}
+.pr.home2 .h{font-family:PRB;font-size:6vw}
+.pr.home2 .s{font-size:1.9vw;margin-top:14px}
+
+/* Mokum: a cloth book with a printed label */
+.mk.home3{background:#5d6b53;align-items:flex-start}
+.mk.home3 .label{background:#f1ead8;color:#2b2a22;padding:28px 36px;box-shadow:0 0 0 6px #5d6b53,0 0 0 8px #e9e0c8}
+.mk.home3 .h{font-size:5vw;line-height:1}
+.mk.home3 .s{font-size:1.6vw;color:#5a5546;margin-top:10px}
+/* Presidio: a lime-washed wall in Barrio Viejo */
+.pr.home3{background:#f4efe4;box-shadow:inset 0 -60px 80px -50px #d9cdb6}
+.pr.home3 .h{font-family:PRB;font-size:5.6vw;color:#284034;line-height:1}
+.pr.home3 .s{font-size:1.9vw;margin-top:14px;color:#6b4a2f}
+
+/* ---------- away from home: identical settings ---------- */
+.shop{background:#23392f;color:#e8cf8f;text-align:center;border-top:14px solid #182821}
+.shop .h{font-family:var(--b);font-size:5vw;line-height:1}
+.shop .s{font-family:var(--r);font-size:1.8vw;margin-top:14px;color:#cdbb8a}
+
+.wine{background:#3a1d22;align-items:center}
+.wine .label{background:#f3ecdc;color:#3a1d22;width:74%;text-align:center;padding:34px 26px 28px;border-radius:2px;box-shadow:0 0 0 1px #d8cdb4 inset}
+.wine .label .k{font-family:var(--r);font-size:1.25vw;letter-spacing:.18em}
+.wine .label .h{font-family:var(--b);font-size:4.4vw;line-height:1;margin:12px 0 10px}
+.wine .label .s{font-family:var(--r);font-size:1.5vw;color:#7a5a50}
+
+.letter{background:#fbf8f1;color:#2a2622;box-shadow:inset 0 0 0 1px #e4ddcd;justify-content:flex-start}
+.letter .d{font-family:var(--r);font-size:16px;color:#8b8376;text-align:right}
+.letter .g{font-family:var(--r);font-size:24px;margin:22px 0 14px}
+.letter p{font-family:var(--r);font-size:19px;line-height:1.55;margin:0 0 14px}
+.letter .sig{font-family:var(--b);font-size:30px;margin-top:6px}
+
+.poster2{background:#e4572e;color:#fff4e2}
+.poster2 .k{font-family:var(--r);font-size:1.6vw;letter-spacing:.08em}
+.poster2 .h{font-family:var(--b);font-size:7vw;line-height:.95;margin:10px 0 16px}
+.poster2 .s{font-family:var(--r);font-size:2vw;line-height:1.3}
+
+.menu{background:#f1ece2;color:#26221d;box-shadow:inset 0 0 0 1px #ddd4c3;justify-content:flex-start}
+.menu .h{font-family:var(--b);font-size:3.2vw;text-align:center;margin-bottom:22px}
+.menu .i{display:flex;align-items:baseline;gap:10px;font-family:var(--r);font-size:22px;line-height:1.9}
+.menu .i i{flex:1;border-bottom:2px dotted #b9af9d;transform:translateY(-6px)}
+
+.glyph{background:#1c2a4a;color:#f2ead8;text-align:center;min-height:360px}
+.glyph .h{font-family:var(--b);font-size:17vw;line-height:1}
+
+.ab{background:#fbf8f1;box-shadow:inset 0 0 0 1px #e4ddcd}
+.ab .h{font-family:var(--r);font-size:2.9vw;line-height:1.3;white-space:normal}
+
+.quiet{background:#e9e4da;min-height:0;padding:30px 44px}
+.quiet .h{font-family:var(--r);font-size:2.4vw;line-height:1.4;white-space:normal}
+
+.end{background:#f6efe0;text-align:center;min-height:340px}
+.end .h{font-family:var(--b);font-size:8vw}
+</style>
+
+<div class="top">
+  <div class="mk" style="font-family:MKB">Mokum</div>
+  <div class="pr" style="font-family:PRB">Presidio</div>
+  <input id="mine" placeholder="Type your own words to put them on every shared sign below">
+</div>
+
+<!-- at home -->
+<div class="row">
+  <div class="mk card poster"><div class="h fit" contenteditable>Mokum</div><div class="rule"></div><div class="s fit" contenteditable>Vanavond · Zaal open om tien uur</div></div>
+  <div class="pr card poster"><div class="h fit" contenteditable>Presidio</div><div class="rule"></div><div class="s fit" contenteditable>Pan dulce · Conchas · Coyotas</div></div>
+</div>
+<div class="row">
+  <div class="mk card home2"><div class="h fit" contenteditable>Koffie verkeerd</div><div class="s fit" contenteditable>Nog eentje dan · aan het raam</div></div>
+  <div class="pr card home2"><div class="h fit" contenteditable>¡Raspados!</div><div class="s fit" contenteditable>Mango · Tamarindo · Leche quemada</div></div>
+</div>
+<div class="row">
+  <div class="mk card home3"><div class="label"><div class="h fit" contenteditable>Het Spui</div><div class="s fit" contenteditable>Boekenmarkt op vrijdag</div></div></div>
+  <div class="pr card home3"><div class="h fit" contenteditable>Barrio Viejo</div><div class="s fit" contenteditable>Calle Meyer · El Tiradito</div></div>
+</div>
+
+<div class="interlude">Away from home. <span>The same words, in both hands.</span></div>
+
+<!-- away from home: identical settings, only the letters change -->
+<div class="row">
+  <div class="mk card shop"><div class="h fit own">The Corner Bakery</div><div class="s fit">Bread · Coffee · Flowers</div></div>
+  <div class="pr card shop"><div class="h fit own">The Corner Bakery</div><div class="s fit">Bread · Coffee · Flowers</div></div>
+</div>
+<div class="row">
+  <div class="mk card wine"><div class="label"><div class="k fit">HOUSE RED · 2024</div><div class="h fit own">Long Table</div><div class="s fit">For sharing, slowly</div></div></div>
+  <div class="pr card wine"><div class="label"><div class="k fit">HOUSE RED · 2024</div><div class="h fit own">Long Table</div><div class="s fit">For sharing, slowly</div></div></div>
+</div>
+<div class="row">
+  <div class="mk card letter"><div class="d">Saturday morning</div><div class="g">Dear neighbour,</div>
+    <p>We’re having a few people round on Sunday from four, nothing fancy. Bring whoever you like and something to drink if you want.</p>
+    <p>The kids will be in the garden, so come round the side and let yourself in.</p><div class="sig own">See you then</div></div>
+  <div class="pr card letter"><div class="d">Saturday morning</div><div class="g">Dear neighbour,</div>
+    <p>We’re having a few people round on Sunday from four, nothing fancy. Bring whoever you like and something to drink if you want.</p>
+    <p>The kids will be in the garden, so come round the side and let yourself in.</p><div class="sig own">See you then</div></div>
+</div>
+<div class="row">
+  <div class="mk card poster2"><div class="k fit">SATURDAY · 10 TILL 4</div><div class="h fit own">Open Studio</div><div class="s">Prints, paper and a pot of tea.<br>All welcome.</div></div>
+  <div class="pr card poster2"><div class="k fit">SATURDAY · 10 TILL 4</div><div class="h fit own">Open Studio</div><div class="s">Prints, paper and a pot of tea.<br>All welcome.</div></div>
+</div>
+<div class="row">
+  <div class="mk card menu"><div class="h fit">Today</div>
+    <div class="i">Soup and bread<i></i>6</div><div class="i">Cheese toastie<i></i>7</div><div class="i">Apple cake<i></i>4</div><div class="i">Coffee, tea<i></i>3</div></div>
+  <div class="pr card menu"><div class="h fit">Today</div>
+    <div class="i">Soup and bread<i></i>6</div><div class="i">Cheese toastie<i></i>7</div><div class="i">Apple cake<i></i>4</div><div class="i">Coffee, tea<i></i>3</div></div>
+</div>
+<div class="row">
+  <div class="mk card glyph"><div class="h fit">Rag&amp;</div></div>
+  <div class="pr card glyph"><div class="h fit">Rag&amp;</div></div>
+</div>
+<div class="row">
+  <div class="mk card quiet"><div class="h">Some places you leave and some places stay with you. The streets get shorter in memory and the light gets warmer.</div></div>
+  <div class="pr card quiet"><div class="h">Some places you leave and some places stay with you. The streets get shorter in memory and the light gets warmer.</div></div>
+</div>
+<div class="row">
+  <div class="mk card ab"><div class="h">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789</div></div>
+  <div class="pr card ab"><div class="h">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789</div></div>
+</div>
+<div class="row">
+  <div class="mk card end"><div class="h fit own">Home</div></div>
+  <div class="pr card end"><div class="h fit own">Home</div></div>
+</div>
+<div class="gap"></div>
+
+<script>
+// shrink lines that would overflow, by the same amount on both sides of a row
+// so neither font gets a bigger stage than the other
+function fit() {
+  document.querySelectorAll('.fit').forEach(e => e.style.fontSize = '');
+  document.querySelectorAll('.row').forEach(row => {
+    const [L, R] = [...row.children].map(c => [...c.querySelectorAll('.fit')]);
+    if (!R) return;
+    L.forEach((a, i) => {
+      const b = R[i]; if (!b) return;
+      const k = Math.min(1, ...[a, b].map(e => {
+        const box = e.parentElement.clientWidth - (e.parentElement === e.closest('.card') ? 88 : 0);
+        return box / e.scrollWidth;
+      }));
+      if (k < 1) [a, b].forEach(e => e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * k * 0.98 + 'px');
+    });
+  });
+}
+const orig = new Map();
+document.querySelectorAll('.own').forEach(e => orig.set(e, e.textContent));
+document.getElementById('mine').addEventListener('input', ev => {
+  const t = ev.target.value.trim();
+  document.querySelectorAll('.own').forEach(e => e.textContent = t || orig.get(e));
+  fit();
+});
+document.fonts.ready.then(fit);
+addEventListener('resize', fit);
+</script>
+</html>

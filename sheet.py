@@ -1,6 +1,6 @@
 """Every glyph, big, one per cell, for close inspection.
 
-    .venv/bin/python sheet.py fonts/Untergrund-Regular.ttf proofs/sheet
+    .venv/bin/python sheet.py fonts/Sonoita-Regular.ttf proofs/sheet
 """
 import sys
 from pathlib import Path

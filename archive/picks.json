@@ -1,0 +1,41 @@
+{
+  "family": "Mine",
+  "params": {
+    "seven_bar": true,
+    "W": 84,
+    "contrast": 1.45,
+    "pen_angle": 6,
+    "X": 515,
+    "H": 690,
+    "A": 745,
+    "D": -215,
+    "cond": 0.97,
+    "round_w": 1.06,
+    "narrow_w": 0.97,
+    "sq": 1.12,
+    "ends": "butt",
+    "flare": 0.1,
+    "flare_len": 2.6,
+    "flare_smooth": true,
+    "track": 1.05
+  },
+  "variants": {
+    "Q": "tucson",
+    "b": "nl",
+    "d": "nl",
+    "h": "nl",
+    "k": "nl",
+    "l": "nl",
+    "i": "nl",
+    "j": "nl",
+    "m": "nl",
+    "n": "nl",
+    "p": "nl",
+    "r": "nl",
+    "u": "nl",
+    "ij": "nl",
+    "f": "nl",
+    "t": "nl"
+  },
+  "bold_W": 116
+}
